@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Fit Club: отзыв о марафоне</title>
+<meta name="description" content="Анкета-отзыв о марафоне Fit Club: что работало и что изменить.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../assets/img/favicon-fc-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="../assets/img/favicon-fc-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@500;700&family=Manrope:wght@500;600;700;800&display=swap">
+<style>
+:root{
+  --bg:#F4EDE4; --paper:#FBF7F1; --ash:#E9DCC9;
+  --acc:#652639; --acc-2:#8E3D55; --on-acc:#F6E9EB; --acc-soft:rgba(101,38,57,.10);
+  --ink:#2A0F18; --ink-2:#5C3A44; --line:rgba(101,38,57,.18);
+  --gold:#D6B286; --dark-1:#4A1A29; --dark-2:#2A0F18;
+  --f-disp:"Comfortaa","Manrope",system-ui,sans-serif; --f-text:"Manrope",system-ui,sans-serif;
+  --ease:cubic-bezier(.2,.7,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{min-height:100vh;min-height:100dvh;font:500 18px/1.45 var(--f-text);color:var(--ink);background:var(--bg) url(../assets/tex/silk_m.jpg) center/cover fixed;display:flex;flex-direction:column}
+body::before{content:"";position:fixed;inset:0;background:rgba(244,237,228,.8);z-index:-1}
+.top{display:flex;align-items:center;justify-content:space-between;padding:calc(14px + env(safe-area-inset-top)) 20px 6px;max-width:720px;width:100%;margin:0 auto}
+.top img{height:38px;width:auto;display:block}
+.top .t{font:700 15px var(--f-disp);color:var(--ink-2);letter-spacing:.02em}
+.bar{max-width:720px;width:100%;margin:6px auto 0;padding:0 20px}
+.bar i{display:block;height:5px;border-radius:5px;background:var(--line);overflow:hidden}
+.bar b{display:block;height:100%;width:0;background:var(--acc);border-radius:5px;transition:width .5s var(--ease)}
+.bar small{display:block;margin-top:8px;font-size:15px;color:var(--ink-2);min-height:20px}
+main{flex:1;max-width:720px;width:100%;margin:0 auto;padding:18px 20px calc(110px + env(safe-area-inset-bottom));position:relative}
+.step{display:none}
+.step.on{display:block;animation:in .55s var(--ease) both}
+@keyframes in{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+h1,h2{font-family:var(--f-disp);font-weight:700;color:var(--acc);letter-spacing:-.01em;line-height:1.15}
+h1{font-size:clamp(34px,9vw,52px);margin:18px 0 14px}
+h2{font-size:clamp(26px,6.6vw,36px);margin:10px 0 8px}
+.lead{font-size:20px;color:var(--ink-2);margin-bottom:22px}
+.hint{font-size:16px;color:var(--ink-2);margin-bottom:16px}
+.opts{display:grid;gap:10px}
+.opt{box-shadow:0 2px 8px -4px rgba(101,38,57,.18);position:relative;display:flex;align-items:center;gap:14px;min-height:56px;padding:12px 16px;border:1.5px solid var(--line);border-radius:18px;background:var(--paper);cursor:pointer;transition:border-color .25s,background .25s,transform .25s var(--ease);user-select:none;font-size:18px}
+.opt:active{transform:scale(.985)}
+.opt input{position:absolute;opacity:0;pointer-events:none}
+.opt .mk{flex:none;width:24px;height:24px;border:2px solid var(--acc-2);border-radius:7px;display:grid;place-items:center;transition:background .2s,border-color .2s}
+.opt.r .mk{border-radius:50%}
+.opt .mk::after{content:"";width:10px;height:6px;border:solid var(--on-acc);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) scale(0) translateY(-1px);transition:transform .2s var(--ease)}
+.opt.r .mk::after{width:10px;height:10px;border:0;border-radius:50%;background:var(--on-acc);transform:scale(0)}
+.opt:has(input:checked){border-color:var(--acc);background:var(--acc-soft)}
+.opt:has(input:checked) .mk{background:var(--acc);border-color:var(--acc)}
+.opt:has(input:checked) .mk::after{transform:rotate(-45deg) scale(1) translateY(-1px)}
+.opt.r:has(input:checked) .mk::after{transform:scale(1)}
+.opt:has(input:focus-visible){outline:3px solid var(--gold);outline-offset:2px}
+.txt{display:none;margin-top:10px}
+.txt.on{display:block;animation:in .4s var(--ease) both}
+textarea,input[type=text]{width:100%;font:500 18px/1.4 var(--f-text);color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;outline:none;resize:vertical;transition:border-color .25s,box-shadow .25s}
+textarea{min-height:104px}
+textarea:focus,input[type=text]:focus{border-color:var(--acc);box-shadow:0 0 0 4px var(--acc-soft)}
+label.l{display:block;font-weight:700;margin:16px 0 8px;font-size:17px}
+.consent{display:flex;gap:12px;align-items:flex-start;margin-top:20px;font-size:16px;color:var(--ink-2);cursor:pointer}
+.consent input{flex:none;width:24px;height:24px;margin-top:1px;accent-color:var(--acc)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px 20px calc(14px + env(safe-area-inset-bottom));background:linear-gradient(to top,var(--bg) 62%,rgba(244,237,228,0))}
+.nav .in{max-width:720px;margin:0 auto;display:flex;gap:10px}
+.btn{font:700 19px var(--f-text);min-height:56px;border-radius:999px;border:0;cursor:pointer;padding:0 28px;transition:transform .25s var(--ease),background .25s,opacity .25s;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn-p{background:var(--acc);color:var(--on-acc);flex:1;box-shadow:0 6px 16px -6px rgba(101,38,57,.45),inset 0 1px 0 rgba(255,255,255,.18)}
+.btn-p:hover{background:var(--acc-2);transform:translateY(-1px);box-shadow:0 10px 22px -8px rgba(101,38,57,.5),inset 0 1px 0 rgba(255,255,255,.2)}
+.btn-p[disabled]{opacity:.45;cursor:not-allowed}
+.btn-g{background:transparent;color:var(--acc);border:1.5px solid var(--line)}
+.btn-g:hover{background:var(--acc-soft)}
+.btn-w{width:100%}
+.err{color:#9B1C1C;font-size:16px;margin-top:12px;min-height:22px}
+.done{text-align:center;padding-top:10px}
+.done .mark{width:120px;margin:10px auto 6px;display:block}
+.fall{background:var(--paper);border:1.5px solid var(--line);border-radius:22px;padding:18px;margin-top:20px;text-align:left}
+.fall p{margin-bottom:12px;font-size:17px}
+.fall .btn{margin-top:8px}
+.hide,[hidden]{display:none!important}
+@media (min-width:900px){body{font-size:19px}.opts{grid-template-columns:1fr 1fr}.opts .opt.wide{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<!-- Yandex.Metrika counter (Вебвизор выключен) -->
+<script type="text/javascript">
+   (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+   m[i].l=1*new Date();
+   for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+   k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+   (window, document, "script", "https://mc.yandex.ru/metrika/tag.js", "ym");
+   ym(114457512, "init", {clickmap:true, trackLinks:true, accurateTrackBounce:true});
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/114457512" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</head>
+<body>
+<header class="top"><img src="mark-burg.svg" alt="Fit Club"><span class="t">Fit Club</span></header>
+<div class="bar" id="bar" hidden><i><b id="barB"></b></i><small id="barT"></small></div>
+
+<main id="app" aria-live="polite">
+  <section class="step on" data-s="intro">
+    <h1>Привет! Как тебе марафон?</h1>
+    <p class="lead">Мы готовим следующий поток и хотим сделать его удобнее. Помоги разобраться, что действительно работало, а что стоит изменить. 16 вопросов, около 5 минут.</p>
+    <p class="hint">Нам важны честные ответы, в том числе критика. Отвечай о последнем марафоне, в котором ты участвовала. Любой вопрос можно пропустить.</p>
+    <p class="hint">Ответы читает Катя и использует, чтобы улучшить программу. Если захотим опубликовать твой отзыв, отдельно спросим разрешения.</p>
+  </section>
+  <div id="qs"></div>
+  <section class="step" data-s="last">
+    <h2>Последнее</h2>
+    <p class="hint">Чтобы Катя знала, кто ответил. Можно оставить пустым.</p>
+    <label class="l" for="fName">Как тебя зовут?</label>
+    <input type="text" id="fName" maxlength="80" autocomplete="given-name" placeholder="Имя">
+    <label class="l" for="fCont">Где тебе написать? (ник в Telegram или ВК, телефон)</label>
+    <input type="text" id="fCont" maxlength="120" autocomplete="off" placeholder="@ник или ссылка">
+    <label class="consent"><input type="checkbox" id="fCons"><span>Согласна, что Катя прочитает мои ответы и данные для связи. Они нигде не публикуются без моего разрешения.</span></label>
+    <input type="text" id="hp" class="hide" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <p class="err" id="err" role="alert"></p>
+  </section>
+  <section class="step" data-s="done">
+    <div class="done">
+      <img class="mark" src="mark-burg.svg" alt="">
+      <h2 id="doneH">Спасибо!</h2>
+      <p class="lead" id="doneP">Ответы у Кати. Спасибо, они помогут сделать марафон лучше.</p>
+      <div class="fall hide" id="fall">
+        <p id="fallP"></p>
+        <a class="btn btn-p btn-w" id="fallTg" href="#" target="_blank" rel="noopener">Отправить Кате в Telegram</a>
+        <button class="btn btn-g btn-w" id="fallCp" type="button">Скопировать ответы</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="nav" id="nav"><div class="in">
+  <button class="btn btn-g" id="bBack" type="button" hidden aria-label="Назад">Назад</button>
+  <button class="btn btn-p" id="bNext" type="button">Начать</button>
+</div></div>
+
+<script src="config.js"></script>
+<script>
+(function(){
+'use strict';
+var C = window.OPROS || {};
+var Q = [
+ {id:'q1',s:'Цель',t:'С какой главной целью ты пришла на марафон?',o:[],area:'Твой ответ'},
+ {id:'q2',s:'Приблизилась к цели',t:'Насколько удалось приблизиться к этой цели?',m:false,
+  o:['Совсем не удалось','Немного','Заметно','Полностью','Пока трудно оценить'],area:'Какое изменение ты заметила? (по желанию)'},
+ {id:'q3',s:'Тренировок в неделю',t:'Сколько тренировок в неделю ты обычно выполняла?',m:false,o:['0','1','2','3','4 и больше']},
+ {id:'q4',s:'Где тренировалась',t:'Где ты тренировалась?',m:false,o:['Только дома','Только в зале','И дома, и в зале']},
+ {id:'q5',s:'Понятность упражнений (1-5)',t:'Насколько понятными были инструкции к упражнениям?',m:false,
+  o:['1 — совсем непонятными','2','3','4','5 — полностью понятными'],area:'Если что-то было непонятно, приведи один пример (по желанию)'},
+ {id:'q6',s:'Мешало тренироваться',t:'Что чаще всего мешало выполнить тренировку?',m:true,max:2,
+  o:['Не хватало времени','Не было доступа к залу или инвентарю','Было слишком сложно','Не понимала задание','Самочувствие','Теряла мотивацию','Ничего не мешало'],other:'Другое'},
+ {id:'q7',s:'Понятность питания (1-5)',t:'Насколько понятными были рекомендации по питанию?',m:false,
+  o:['1 — совсем непонятными','2','3','4','5 — полностью понятными','Не пользовалась']},
+ {id:'q8',s:'Сложное в питании',t:'Что было самым сложным в выполнении рекомендаций по питанию?',o:[],
+  area:'Можно привести конкретную ситуацию. Если сложностей не было, так и напиши'},
+ {id:'q9',s:'Удобство отчётов (1-5)',t:'Насколько удобно было отправлять отчёты?',m:false,
+  o:['1 — совсем неудобно','2','3','4','5 — очень удобно','Не отправляла'],area:'Что именно создавало неудобство, если оно было? (по желанию)'},
+ {id:'q10',s:'Сложно найти в переписке',t:'Как часто тебе было сложно найти нужную информацию в переписке?',m:false,
+  o:['Никогда','Редко','Иногда','Часто','Не могу оценить'],area:'Что обычно приходилось искать? (по желанию)'},
+ {id:'q11',s:'Польза обратной связи Кати (1-5)',t:'Насколько полезной была обратная связь Кати?',m:false,
+  o:['1 — совсем не полезной','2','3','4','5 — очень полезной','Не обращалась за обратной связью'],area:'Чего в ней не хватало, если чего-то не хватало? (по желанию)'},
+ {id:'q12',s:'Ждала ответа',t:'Были ли ситуации, когда ты не получила ответ к моменту, когда он был нужен?',m:false,
+  o:['Нет','Да','Не помню'],area:'Если да, какой был вопрос и сколько ты ждала? (по желанию)'},
+ {id:'q13',s:'Сохранить',t:'Что в марафоне обязательно нужно сохранить?',o:[],area:'Назови самое ценное для тебя'},
+ {id:'q14',s:'Изменить в первую очередь',t:'Если изменить только одну вещь, что ты изменила бы в первую очередь?',o:[],area:'Твой ответ'},
+ {id:'q15',s:'Пошла на следующий марафон',t:'Ты участвовала после этого ещё в одном марафоне Кати?',m:false,
+  o:['Да','Нет','Это был последний доступный поток'],area:'Что больше всего повлияло на решение продолжить или не продолжать? (по желанию)'},
+ {id:'q16',s:'Стоимость',t:'Насколько оправданной для тебя была стоимость участия?',m:false,
+  o:['Совсем не оправданной','Скорее не оправданной','Частично оправданной','Скорее оправданной','Полностью оправданной','Затрудняюсь ответить']}
+];
+var N = Q.length, ans = {}, cur = -1; /* -1 intro, 0..N-1 вопросы, N последний, N+1 готово */
+var $ = function(s,r){return (r||document).querySelector(s)};
+var qs = $('#qs');
+
+Q.forEach(function(q,i){
+  var s = document.createElement('section'); s.className='step'; s.dataset.s=i;
+  var h='<h2>'+q.t+'</h2>';
+  if(q.o.length){
+    h+='<p class="hint">'+(q.m?(q.max?'Выбери до '+q.max+' вариантов':'Можно выбрать несколько'):'Выбери один вариант')+'</p><div class="opts"'+(q.max?' data-max="'+q.max+'"':'')+'>';
+    q.o.forEach(function(o,k){h+=opt(q,o,k,false)});
+    if(q.other){h+=opt(q,q.other,'x',true)}
+    h+='</div>';
+  }
+  if(q.other){h+='<div class="txt" data-oth="'+q.id+'"><input type="text" maxlength="200" aria-label="Другое: напиши свой вариант" placeholder="Напиши свой вариант"></div>'}
+  if(q.area){h+='<label class="l" for="a_'+q.id+'">'+q.area+'</label><textarea id="a_'+q.id+'" maxlength="1500" placeholder="Напиши, как удобно"></textarea>'}
+  s.innerHTML=h; qs.appendChild(s);
+});
+function opt(q,o,k,oth){
+  return '<label class="opt'+(q.m?'':' r')+'"><input type="'+(q.m?'checkbox':'radio')+'" name="'+q.id+'" value="'+(oth?'':esc(o))+'" '+(oth?'data-oth="1" ':'')+'><span class="mk"></span><span>'+esc(o)+'</span></label>';
+}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;')}
+
+qs.addEventListener('change',function(e){
+  var t=e.target, box0=t.closest('.opts'), mx=box0&&+box0.dataset.max;
+  if(mx&&t.checked&&box0.querySelectorAll('input:checked').length>mx){t.checked=false;return}
+  if(!t.dataset.oth) return;
+  var box=$('.txt[data-oth="'+t.name+'"]'); box.classList.toggle('on',t.checked);
+  if(t.checked) $('input',box).focus({preventScroll:true});
+});
+
+function show(i){
+  cur=i;
+  document.querySelectorAll('.step').forEach(function(s){s.classList.remove('on')});
+  var key = i<0?'intro':(i<N?String(i):(i===N?'last':'done'));
+  var el=document.querySelector('.step[data-s="'+key+'"]'); el.classList.add('on');
+  var bar=$('#bar'); bar.hidden = (i<0||i>N);
+  var pct = i<0?0:Math.min(100,Math.round((i+1)/(N+1)*100));
+  $('#barB').style.width=pct+'%';
+  $('#barT').textContent = (i>=0&&i<=N)?(i<N?('Вопрос '+(i+1)+' из '+N):'Последний шаг'):'';
+  $('#bBack').hidden = !(i>=0&&i<=N);
+  var nx=$('#bNext'); nx.hidden = i>N;
+  nx.textContent = i<0?'Начать':(i<N?'Дальше':'Отправить');
+  $('#nav').classList.toggle('hide', i>N);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function collect(){
+  var out={};
+  Q.forEach(function(q){
+    var sel=[],other='',s;
+    s=document.querySelector('.step[data-s="'+(Number(q.id.slice(1))-1)+'"]');
+    s.querySelectorAll('input[name="'+q.id+'"]').forEach(function(inp){
+      if(!inp.checked) return;
+      if(inp.dataset.oth){other=($('.txt[data-oth="'+q.id+'"] input',s).value||'').trim()}
+      else sel.push(inp.value);
+    });
+    var area=''; if(q.area){area=($('#a_'+q.id).value||'').trim()}
+    out[q.id]={sel:sel,other:other,text:area};
+  });
+  return out;
+}
+function hasAny(a){return Object.keys(a).some(function(k){var v=a[k];return v.sel.length||v.other||v.text})}
+
+function plain(a,name,cont){
+  var L=['Отзыв о марафоне Fit Club (анкета, 16 вопросов)'];
+  Q.forEach(function(q,i){
+    var v=a[q.id],p=v.sel.slice(); if(v.other)p.push('другое: '+v.other);
+    var line=(i+1)+'. '+(q.s||q.t)+': '+(p.join('; ')||(v.text?'':'-')); if(v.text)line+=(p.length?' | ':'')+v.text; L.push(line);
+  });
+  L.push('Имя: '+(name||'-')); L.push('Связь: '+(cont||'-'));
+  return L.join('\n');
+}
+
+var sending=false;
+function submit(){
+  var err=$('#err'); err.textContent='';
+  var a=collect(), name=($('#fName').value||'').trim(), cont=($('#fCont').value||'').trim();
+  if(!hasAny(a)){err.textContent='Отметь или напиши хотя бы один ответ, вернись назад.';return}
+  if(!$('#fCons').checked){err.textContent='Поставь галочку согласия, без неё отправить нельзя.';return}
+  if($('#hp').value) {finish(true,a,name,cont);return} /* бот: молча делаем вид */
+  if(sending) return; sending=true;
+  var nx=$('#bNext'); nx.disabled=true; nx.textContent='Отправляю…';
+  var text=plain(a,name,cont);
+  if(!C.ENDPOINT){sending=false;finish(false,a,name,cont,text);return}
+  var body=JSON.stringify({v:1,ts:new Date().toISOString(),answers:a,name:name,contact:cont,consent:true,text:text});
+  var ctl=('AbortController' in window)?new AbortController():null; var tm=setTimeout(function(){ctl&&ctl.abort()},12000);
+  fetch(C.ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body,signal:ctl?ctl.signal:undefined})
+   .then(function(){clearTimeout(tm);sending=false;finish(true,a,name,cont,text)})
+   .catch(function(){clearTimeout(tm);sending=false;finish(false,a,name,cont,text)});
+}
+function finish(ok,a,name,cont,text){
+  show(N+1);
+  if(ok){return}
+  $('#doneH').textContent='Почти готово';
+  $('#doneP').textContent='';
+  $('#fall').classList.remove('hide');
+  $('#fallP').textContent='Ответы не ушли автоматически. Нажми кнопку ниже: откроется чат с Катей, ответы уже вставлены, останется нажать «отправить». Если текст не появился, скопируй ответы и вставь сам.';
+  var tg=(C.TG_KATYA||'https://t.me/catherina2442')+'?text='+encodeURIComponent(text.length>1500?text.slice(0,1500)+'…':text);
+  $('#fallTg').href=tg;
+  $('#fallTg').onclick=function(){copy(text)};
+  $('#fallCp').onclick=function(){copy(text,true)};
+}
+function copy(t,say){
+  function ok(){if(say){$('#fallCp').textContent='Скопировано'}}
+  try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,old);return}}catch(e){}
+  old();
+  function old(){var x=document.createElement('textarea');x.value=t;x.style.cssText='position:fixed;opacity:0';document.body.appendChild(x);x.select();try{document.execCommand('copy');ok()}catch(e){}document.body.removeChild(x)}
+}
+
+$('#bNext').addEventListener('click',function(){
+  if(cur<N) show(cur+1); else submit();
+});
+$('#bBack').addEventListener('click',function(){ if(cur>=0) show(cur-1) });
+var qp=new URLSearchParams(location.search).get('s');show(qp!==null&&!isNaN(+qp)?Math.max(-1,Math.min(N+1,+qp)):-1);
+/* для тестов */
+window.__otzyv={collect:collect,plain:plain};
+})();
+</script>
+</body>
+</html>
