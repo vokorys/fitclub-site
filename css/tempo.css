@@ -1,0 +1,241 @@
+/* Fit Club • 21 день. Карточка открывает третий шаг демонстрации. */
+.hero .workout-peek{display:none}
+.js .hero .workout-peek{
+ display:flex;align-items:center;gap:12px;position:absolute;z-index:2;
+ bottom:12%;left:8%;color:var(--ink);line-height:1.26;
+ padding:13px 15px 13px 12px;border-radius:26px;
+ background:color-mix(in srgb,var(--salt) 94%,transparent);
+ border:1px solid color-mix(in srgb,var(--lift) 86%,var(--rule));
+ box-shadow:0 12px 30px #37132324,0 1px 3px #37132315;
+ backdrop-filter:blur(16px);text-decoration:none
+}
+.hero .workout-peek>span{display:grid;gap:3px;font-size:18px}
+.hero .workout-peek b{font-weight:700}
+.hero .workout-peek>span>span{color:var(--dim);font-variant-numeric:tabular-nums}
+.hero .workout-peek .peek-clock{width:53px;height:53px;stroke-width:2.5;color:var(--wine)}
+.peek-clock .peek-track{stroke:var(--rule)}
+.peek-clock .peek-progress{stroke-dasharray:1;stroke-dashoffset:.29;transform-origin:50% 50%;transform:rotate(-90deg)}
+.hero .workout-peek .peek-arrow{width:21px;height:21px;margin-inline:4px 1px;color:var(--wine);transform:rotate(45deg)}
+#workout-peek:focus-visible{outline:3px solid var(--ink);box-shadow:0 0 0 9px var(--salt)}
+.hero .hero-text .eyebrow{letter-spacing:.02em}
+.hero .hero-text h1{font-size:clamp(38px,12.35vw,76px);letter-spacing:-.063em}
+.hero .hero-text .manifesto{text-wrap:pretty}
+.hero .hero-actions .day-link{font-size:18px}
+@media(min-width:820px) and (min-height:490px) {
+ .hero .hero-text h1{font-size:clamp(52px,min(6.6vw,12svh),122px)}
+ .hero .hero-text .manifesto{max-width:min(26em,46%)}
+ .hero .hero-text .eyebrow{letter-spacing:.042em}
+ .hero-actions .season-link{width:max-content}
+}
+@media(max-width:940px),(max-height:489px){
+ .js .hero .workout-peek{gap:8px;left:var(--side);bottom:10%;padding:8px 11px 8px 8px;border-radius:20px}
+ .hero .workout-peek>span{gap:0;line-height:1.18}
+ .hero .workout-peek .peek-arrow{width:17px;height:17px;margin-inline:0}
+ .hero .workout-peek .peek-clock{width:43px;height:43px}
+}
+@media(max-width:819px),(max-height:489px) {
+ .js .hero .workout-peek{bottom:calc(var(--seal)*.34);max-width:calc(100% - var(--side) - var(--seal) - var(--edge) - 13px)}
+ .hero .hero-text .eyebrow{letter-spacing:.015em}
+ .hero .hero-text .manifesto{margin-top:11px}
+}
+@media(max-width:370px),(max-width:539px) and (max-height:690px) {
+ .js .hero .workout-peek{gap:6px;padding:8px}
+ .hero .workout-peek .peek-arrow{width:16px;height:16px;flex:none}
+ .hero .workout-peek .unit-end{display:none}
+ .hero .workout-peek>span{font-size:17px}
+ .hero .hero-text .eyebrow{letter-spacing:-.022em}
+ .hero .workout-peek .peek-clock{width:37px;height:37px}
+ .js .hero .workout-peek{bottom:12px;left:14px}
+ .hero #watch{bottom:12px}
+ .hero .hero-text .manifesto{margin-block:10px 12px}
+}
+@media(max-width:340px) {
+ .hero .hero-text .eyebrow{letter-spacing:-.03em}
+ .hero .hero-text .manifesto{line-height:1.34}
+ #mast .bar{width:calc(100% - 20px)}
+ #mast .bar .brand img{width:120px}
+ #mast .bar .utilities{gap:3px}
+ #mast .bar .login{padding-inline:6px}
+}
+@media(max-width:339px) {
+ #mast .bar .login{padding-inline:4px}
+}
+@media(max-height:570px) and (max-width:539px){
+ .js .hero .workout-peek{display:none}
+}
+/* Свет движется от утра к вечеру вместе со страницей. Кнопки сохраняют ручной выбор. */
+.day-map{display:none}
+.js .day-map{
+ position:absolute;display:flex;align-items:center;gap:10px;
+ color:var(--wine);pointer-events:none;z-index:1
+}
+.day-map svg{width:22px;height:22px;flex-shrink:0;stroke-width:1.7}
+.day-map .moon{opacity:calc(.48 + var(--p,0)*.52)}
+.day-map .sun{opacity:calc(1 - var(--p,0)*.52)}
+.day-track{position:relative;display:flex;flex:1;align-items:center;justify-content:space-around;height:2px;background:var(--rule)}
+.day-track b,.day-track span{position:absolute;background:currentColor}
+.day-track b{inset:0;transform-origin:left center;transform:scaleX(var(--p,0))}
+.day-track i{height:6px;width:6px;background:var(--gold);border-radius:50%}
+.day-track span{left:calc(var(--p,0)*100%);height:12px;width:12px;translate:-50% 0;border-radius:50%;box-shadow:0 0 0 5px color-mix(in srgb,var(--wine) 13%,transparent)}
+@media(min-width:820px) and (min-height:490px) {
+ .js .day-map{grid-area:counter;justify-self:end;width:51%}
+ .readout div{display:none}
+}
+@media(max-width:819px),(max-height:489px) {
+ .js .day-map{right:0;top:calc(var(--bar) + 22px);width:clamp(86px,21vw,155px);gap:6px}
+ .day-map svg{width:18px;height:18px}
+ .day-map .day-track i{height:4px;width:4px}
+ .day-map .day-track span{height:9px;width:9px}
+ .js .day-label{font-size:clamp(20px,5.75vw,34px);line-height:1.32}
+}
+@media(max-width:539px) {
+ .js .day-map{top:calc(var(--bar) + 22px);width:24%}
+ .js.rolling .day-map{top:calc(var(--bar) + 16px)}
+}
+@media(max-width:375px),(max-height:610px){
+ .js .day-map{display:none}
+ .js .day-label{font-size:clamp(21px,6.6vw,29px)}
+}
+#day .screen.meal-demo>img,#zoom-card .screen.meal-demo>img{
+ width:92cqw;height:75cqw;object-fit:cover;object-position:center;
+ border-radius:6cqw;box-shadow:0 1px 0 color-mix(in srgb,var(--rule) 70%,transparent)
+}
+#day .screen.meal-demo>b+span{color:var(--dim)}
+@media(max-width:539px) {
+ #day .device .screen.meal-demo>img{width:100%;height:clamp(108px,21svh,178px);border-radius:14px}
+ #day .device .screen.meal-demo{column-gap:13px}
+}
+@media(max-width:539px) and (max-height:706px) {
+ #day .device .screen.meal-demo>img{height:114px}
+ #day .device .screen.meal-demo{column-gap:8px}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .hero .workout-peek .peek-progress{stroke-dashoffset:calc(.32 - .32 * var(--enter,0))}
+ .hero .workout-peek{transition:scale .22s ease, box-shadow .22s ease}
+ .hero .workout-peek:is(:hover,:focus-visible){scale:1.035;box-shadow:0 11px 23px #38162133}
+ .hero .workout-peek:active{scale:.98}
+ .day-stage .day-light{translate:calc((var(--p,0) - .5)*19%) 0;opacity:calc(.56 + .4*var(--p,0))}
+ #day .device .meal-demo.present img{animation:place-meal .55s cubic-bezier(.15,.83,.26,1)}
+ @keyframes place-meal {from{opacity:.55;scale:.96;translate:0 10px}}
+ .js #day .words article.present time{animation:clock-change .32s ease-out both}
+ @keyframes clock-change{from{opacity:.3;translate:0 -6px}}
+ .js #day .device .plate-demo.present .snapshot:after{content:"";position:absolute;top:8%;left:4%;right:4%;height:2px;background:#fff2c1;box-shadow:0 0 9px #f4ede4;animation:scan-line 1.15s ease-out both}
+ @keyframes scan-line {0%{opacity:0}25%,75%{opacity:1}100%{opacity:0;top:88%}}
+ .js #day .device .workout-demo.present .demo-metrics b{display:block;animation:clock-change .42s .13s ease-out both}
+ .js #day .device .report-demo.present .demo-line{animation:report-line .45s ease both}
+ .js #day .device .report-demo.present .demo-line:nth-of-type(3){animation-delay:.08s}
+ .js #day .device .report-demo.present .demo-line:nth-of-type(4){animation-delay:.16s}
+ @keyframes report-line{from{opacity:.3;translate:9px 0}}
+ .js #day .device .report-demo.present .demo-question{animation-delay:.23s}
+ .js .workout-peek{translate:0 calc(-34px * var(--enter,0))}
+}
+@media (forced-colors:active){
+ .js .day-map{display:none}
+ #workout-peek{border:2px solid ButtonText}
+}
+/* Удержание фокуса на границе диапазона позволяет вернуться с клавиатуры. */
+.program-picker .select-caption{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.program-picker .select-caption label{font-size:18px;color:var(--wine);font-weight:700;font-variant-numeric:tabular-nums}
+.program-picker .adjust-day{display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--rule);background:var(--salt);color:var(--wine)}
+.adjust-day svg{width:24px;height:24px}
+.adjust-day[data-increment="-1"] svg{transform:rotate(180deg)}
+.adjust-day[aria-disabled=true]{opacity:.47;cursor:default}
+.adjust-day[aria-disabled=false]:is(:focus-visible,:hover){background:var(--button-fill);color:var(--button-text)}
+.program-picker .measure.progress-mobile .marks{margin-top:0}
+#weeks .week-intro{margin-top:18px}
+@media(min-width:820px) and (min-height:490px) {
+ .hero .hero-text h1{font-size:clamp(48px,min(6.1vw,12svh),117px)}
+}
+@media(prefers-reduced-motion:no-preference) {
+ .adjust-day{transition:scale .16s ease,color .2s ease,background-color .2s ease}
+ .adjust-day[aria-disabled=false]:active{scale:.95}
+ @supports (animation-timeline:view()) {
+   .js .hero .leadpic{animation:hero-glide linear both;animation-timeline:view(block);animation-range:exit 0% exit 100%}
+   @keyframes hero-glide {from{scale:1}to{scale:1.074}}
+ }
+}
+#day .demo-label:before{display:none!important}
+#mast .bar .brand img{min-width:120px}
+#day .words .minor{min-height:44px;padding-inline-end:5px}
+#food-help .minor{display:none}
+.js #food-help .minor{display:flex;line-height:1.35;min-height:46px;color:var(--wine);font-weight:700;text-decoration:none}
+#food-help .minor svg{flex:none}
+@media(max-width:329px) {
+ #mast .bar{width:calc(100% - 14px)}
+ #mast .bar .utilities{gap:3px}
+ #mast #theme{--w:58px}
+}
+
+/* Подпись относится только к продуктам, выбранным в примере. */
+#day [data-total]{text-wrap:balance}
+#day [data-pair-energy]{white-space:nowrap}
+#mast .bar nav .mast-join{
+  display:inline-flex;align-items:center;padding:0 16px;min-height:44px;
+  background:var(--button-fill);color:var(--button-text);border-radius:26px;
+  font-weight:700;text-decoration:none
+}
+#mast .bar nav .mast-join:after{display:none}
+#mast .bar nav .mast-join:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em}
+@media(min-width:1100px) and (max-width:1400px) {
+  #mast .bar{gap:13px}
+  #mast .bar nav{gap:clamp(14px,1.3vw,17px)}
+  #mast .bar nav a{font-size:17px}
+  #mast .utilities{gap:14px}
+}
+@media(min-width:1100px) and (max-width:1199px){
+  #mast .bar{width:calc(100% - 62px)}
+  #mast .bar .brand img{width:130px}
+  #mast .bar nav .mast-join{padding-inline:13px}
+  #mast .bar .login{padding-inline:9px}
+}
+@media(max-width:455px) {
+  #mast .bar .login{
+    display:flex;gap:4px;line-height:1.15;white-space:nowrap;
+    padding-block:0;border-radius:26px
+  }
+}
+@media(min-width:387px) and (max-width:430px) {
+  #mast .bar{width:calc(100% - 24px)}
+  #mast .bar .login{padding-inline:6px}
+  #mast #theme{--w:64px}
+  #mast .bar .utilities{gap:6px}
+}
+@media(max-width:386px){
+  #mast .login span:first-of-type{display:none}
+  #mast .login span:last-of-type::first-letter{text-transform:uppercase}
+  #mast .login svg{display:block;width:15px;height:15px;flex:none}
+  #mast .bar .login{gap:3px}
+}
+
+#mast .bar .login{display:inline-flex;min-width:76px;justify-content:center;align-items:center}
+#mast .bar .login span:first-of-type{display:block}
+#mast .bar .login svg{display:block;flex:none}
+@media(max-width:350px){#mast .bar .login{min-width:66px;gap:2px}}
+@media(max-width:335px){#mast .bar .login svg{display:none}}
+#join .direct-line{margin-top:24px;padding-left:16px;border-left:3px solid var(--wine)}
+#join .direct-line p{margin:4px 0}
+#join .offer-terms,.foot-notes :is(a,button){min-height:44px;display:inline-flex;align-items:center;color:var(--wine);font-weight:700;font-size:17px}
+#join .offer-terms{margin-top:8px}
+#terms-info,.field input,#consent{scroll-margin-top:calc(var(--bar) + 16px)}
+#privacy h2{font-size:clamp(23px,5.2vw,34px);line-height:1.15}
+#privacy h3{margin:16px 0 4px;font-size:19px}
+#privacy .close{flex:none}
+#privacy .home-heading{align-items:flex-start}
+#privacy .sheet{padding:clamp(16px,4vw,27px);overflow-wrap:anywhere}
+#privacy .sheet p{margin-top:5px;font-size:17px}
+#privacy .button{margin-top:15px}
+#join p a,#privacy a,#terms a{text-decoration:underline;text-underline-offset:.18em;color:var(--wine)}
+.foot-notes{display:flex;flex-wrap:wrap;gap:6px 26px;border-top:1px solid var(--rule);padding-block:15px 32px}
+.foot-notes p{width:100%;font-size:15px;color:var(--dim)}
+footer .foot{padding-bottom:18px}
+#join #send{padding-inline:10px;font-size:18px}
+#message-links{margin-top:10px}
+#send-error:empty + #message-links{display:none}
+#join .field,#join input{min-width:0}
+#privacy .sheet{gap:6px}
+html:not(.js) #policy-link{display:none}
+.policy-summary{padding:18px 0 42px}
+.policy-summary p{margin-block:12px}
+#join #contact{font-size:17px}
+#join .form-tag{font-size:21px}
+#join #send-error:not(:empty){margin-top:20px}
