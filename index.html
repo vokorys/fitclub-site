@@ -26,15 +26,15 @@
   <link rel="preload" href="assets/fonts/comfortaa-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/media/katya-hero-960.webp 960w, assets/media/katya-hero-1706.webp 1706w" imagesizes="(min-width: 820px) 68vw, 100vw">
-  <link rel="stylesheet" href="css/club.css?v=20261229j6">
-  <link rel="stylesheet" href="css/day.css?v=20261229j6">
-  <link rel="stylesheet" href="css/journey.css?v=20261229j6">
-  <link rel="stylesheet" href="css/tempo.css?v=20261229j6">
-  <link rel="stylesheet" href="css/january.css?v=20261229j6">
-  <script src="js/theme.js?v=20261229j6"></script>
-  <script src="js/club.js?v=20261229j6" defer></script>
-  <script src="js/january.js?v=20261229j6" defer></script>
-  <script src="js/waitlist.js?v=20261229j6" defer></script>
+  <link rel="stylesheet" href="css/club.css?v=20261229j7">
+  <link rel="stylesheet" href="css/day.css?v=20261229j7">
+  <link rel="stylesheet" href="css/journey.css?v=20261229j7">
+  <link rel="stylesheet" href="css/tempo.css?v=20261229j7">
+  <link rel="stylesheet" href="css/january.css?v=20261229j7">
+  <script src="js/theme.js?v=20261229j7"></script>
+  <script src="js/club.js?v=20261229j7" defer></script>
+  <script src="js/january.js?v=20261229j7" defer></script>
+  <script src="js/waitlist.js?v=20261229j7" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Course","url":"https://vokorys.github.io/fitclub-site/","image":"https://vokorys.github.io/fitclub-site/assets/media/katya-hero-1706.webp","name":"Fit Club с Катей Лапиной","inLanguage":"ru","audience":{"@type":"Audience","audienceType":"Женщины"},"timeRequired":"P3W","description":"Три недели онлайн для женщин с тренировками, персональным меню и поддержкой тренера.","provider":{"@type":"Organization","name":"Fit Club"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","instructor":{"@type":"Person","name":"Екатерина Лапина"},"courseSchedule":{"@type":"Schedule","repeatFrequency":"P1W","repeatCount":3},"startDate":"2027-01-11","endDate":"2027-01-31","offers":[{"@type":"Offer","name":"Участие в потоке","price":"5000","priceCurrency":"RUB","url":"https://vokorys.github.io/fitclub-site/#prices"},{"@type":"Offer","name":"Для возвращающихся и по акции","price":"3000","priceCurrency":"RUB","url":"https://vokorys.github.io/fitclub-site/#prices"}]}}
   </script>
@@ -134,7 +134,7 @@
             <h3>Что на перекус?</h3>
             <p class="sample-copy" aria-live="polite" aria-atomic="true">
               <span>Укажи вес огурца, киви или обоих продуктов. Калории посчитаем сразу.</span>
-              <span class="sample-confirmed" aria-hidden="true"><b data-portion-label></b><span>Добавлено в пример отчёта.</span></span>
+              <span class="sample-confirmed" aria-hidden="true"><b data-portion-label></b><span>Перекус учтён в примере.</span></span>
             </p>
             <button type="button" class="minor" id="try-photo" aria-haspopup="dialog">Собрать порцию <svg aria-hidden="true"><use href="#go"/></svg></button>
           </article>
@@ -149,7 +149,7 @@
             <h3>Как прошёл день?</h3>
             <p class="sample-copy" aria-live="polite" aria-atomic="true">
               <span>Собери в отчёте сон, питание и тренировку. Напиши Кате, что хотелось бы обсудить.</span>
-              <span class="sample-confirmed" aria-hidden="true"><span data-total><span data-foods></span> <span data-pair-energy></span></span><span>Катя прочтёт твой отчёт.</span></span>
+              <span class="sample-confirmed" aria-hidden="true"><span data-total><span data-foods></span></span><span>В отчёте можно задать Кате вопрос.</span></span>
             </p>
             <a class="minor" id="report-action" href="#weeks">Все три недели <svg aria-hidden="true"><use href="#go"/></svg></a>
           </article>
@@ -160,17 +160,15 @@
               <strong>Меню на сегодня</strong>
               <span class="demo-meta">Завтрак · 1 порция</span>
               <img src="assets/app/omelette.webp" width="1200" height="800" alt="Омлет-рулет с ветчиной и сыром" loading="lazy" decoding="async">
-              <b>Омлет-рулет</b><span>с ветчиной и сыром</span>
-              <span class="demo-amount">≈ 290 ккал</span>
-              <span class="demo-metrics"><span><b>36 г</b>Белки</span><span><b>15 г</b>Жиры</span><span><b>4 г</b>Углеводы</span></span>
+              <span class="journal80"><span class="head80"><span data-journal-label>Омлет-рулет</span><b data-journal-energy>≈ 290 ккал</b></span><span class="hint80">с ветчиной и сыром</span><span class="nutrients80"><span>Белки<b data-gram="0">36 г</b></span><span>Жиры<b data-gram="1">15 г</b></span><span>Углеводы<b data-gram="2">4 г</b></span></span></span>
             </span>
             <span class="screen plate-demo" data-caption="Вес порции. Огурец и киви">
               <strong>Что я съела</strong>
               <span class="demo-meta">Пример расчёта</span>
               <span class="ingredients79"><img loading="lazy" decoding="async" src="assets/media/food3.jpg" width="480" height="854" alt="Два продукта на тарелке Кати"><span class="cucumber79">Огурец</span><span class="kiwi79">Киви</span></span>
               <b>Огурец и киви</b><span data-example-note>Пример расчёта</span>
-              <span data-sample-weight>Вес пока не указан</span>
-              <span data-sample-state>Укажи свою порцию</span>
+              <span class="sr" data-sample-weight>Вес пока не указан</span>
+              <span class="sr" data-sample-state>Укажи свою порцию</span><span class="journal80" data-diary-total><span class="head80"><span data-journal-label>Только завтрак</span><b data-journal-energy>≈ 290 ккал</b></span><span class="nutrients80"><span>Белки<b data-gram="0">36 г</b></span><span>Жиры<b data-gram="1">15 г</b></span><span>Углеводы<b data-gram="2">4 г</b></span></span></span>
             </span>
             <span class="screen workout-demo" data-caption="Тренировка 3, 6 упражнений за 20 минут">
               <strong>Тренировка 3</strong>
@@ -180,7 +178,7 @@
               <span class="demo-kit">Коврик, резинка и гантели</span>
             </span>
             <span class="screen report-demo" data-caption="Пример записи за день и вопроса тренеру">
-              <strong>Мой отчёт</strong><span class="demo-meta">Сегодня · 21:40</span>
+              <strong>Мой отчёт</strong><span class="demo-meta">Сегодня · 21:40</span><span class="journal80" data-diary-total><span class="head80"><span data-journal-label>Только завтрак</span><b data-journal-energy data-pair-energy>≈ 290 ккал</b></span><span class="nutrients80"><span>Белки<b data-gram="0">36 г</b></span><span>Жиры<b data-gram="1">15 г</b></span><span>Углеводы<b data-gram="2">4 г</b></span></span></span>
               <span class="demo-line">Тренировка <b>Дома</b></span>
               <span class="demo-line">Сон <b>8 часов</b></span>
               <span class="demo-line">Завтрак <b data-sample-breakfast>Омлет</b></span>
@@ -191,9 +189,7 @@
               <strong>Меню на сегодня</strong>
               <span class="demo-meta">Завтрак · 1 порция</span>
               <img src="assets/app/oatcake.webp" width="1200" height="800" alt="Овсяноблин. Ягоды на фото в расчёт не входят" loading="lazy" decoding="async">
-              <b>Овсяноблин</b><span>ягоды не учтены</span>
-              <span class="demo-amount">≈ 350 ккал</span>
-              <span class="demo-metrics"><span><b>16 г</b>Белки</span><span><b>9 г</b>Жиры</span><span><b>48 г</b>Углеводы</span></span>
+              <span class="journal80"><span class="head80"><span data-journal-label>Овсяноблин</span><b data-journal-energy>≈ 350 ккал</b></span><span class="hint80">ягоды не учтены</span><span class="nutrients80"><span>Белки<b data-gram="0">16 г</b></span><span>Жиры<b data-gram="1">9 г</b></span><span>Углеводы<b data-gram="2">48 г</b></span></span></span>
             </span>
           </button>
           <span class="magnifier" aria-hidden="true"><svg><use href="#more"/></svg></span>

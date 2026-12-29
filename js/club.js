@@ -89,8 +89,7 @@
     one('#pair-total').textContent=energy
     one('.pair-line').style.setProperty('--breakfast',String(base))
     one('.pair-line').style.setProperty('--vegetable',String(kcal))
-    one('[data-foods]').textContent=has?foods:''
-    one('[data-pair-energy]').textContent=has?energy:''
+
   }
   function measure78() {
     const values=getParts78(),has=!!amount78(values)
@@ -138,6 +137,7 @@
   function updatePortion(selected){
     if (selected&&!amount78(selected))return
     confirmed=selected
+    renderDiary80()
     showPair(confirmed)
     const label=selected?caps78(names78(selected)):''
     const result=selected?amount78(selected)+' г · '+fmt78.format(macros78(selected)[0]/100)+' ккал':''
@@ -171,6 +171,31 @@
   const zoom = one('#zoom');
   let index = 0;
   let swapped = false;
+// В карточке видны только блюда этого примера. Незавершённый выбор из окна не учитываем.
+  const entries80 = [[290,36,15,4],[350,16,9,48]]
+  function renderDiary80(){
+    const meal=entries80[Number(swapped)]
+    const weights=confirmed||[0,0]
+    const extra=macros78(weights)
+    // В исходном составе — миллиграммы на 100 г. Округление один раз, до десятых грамма.
+    const grams=[1,2,3].map(k=>{
+      const scaled=foods78.reduce((sum,f,i)=>sum+weights[i]*f.n[k],0)
+      return fmt78.format(meal[k]+Math.floor((scaled+5000)/10000)/10)+' г'
+    })
+    const label=confirmed&&amount78(confirmed)>0?'Завтрак + перекус':'Только завтрак'
+    const energy='≈ '+Math.round(meal[0]+extra[0]/100)+' ккал'
+    one('[data-foods]').textContent=confirmed?'На перекус — '+names78(confirmed)+'.':''
+    for(const card of all('.device [data-diary-total]')){
+      card.querySelector('[data-journal-label]').textContent=label
+      card.querySelector('[data-journal-energy]').textContent=energy
+      for(const field of card.querySelectorAll('[data-gram]')){
+        field.textContent=grams[Number(field.dataset.gram)]
+      }
+    }
+    one('.device .report-demo').dataset.caption='Пример отчёта. '+label+' '+energy
+  }
+  renderDiary80()
+
   let rolling = false;
   let previous = -1;
   function showStep(next) {
@@ -215,6 +240,7 @@
   }
   swap.addEventListener('click', () => {
     swapped = !swapped;
+    renderDiary80();
     showPair(confirmed);
     mealText.textContent = swapped ? 'Овсяноблин с бананом — около 350 ккал. Ягоды с фото добавь отдельно.' : defaultMeal;
     const breakfast = swapped ? 'Овсяноблин' : 'Омлет';
