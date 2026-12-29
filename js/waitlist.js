@@ -95,7 +95,7 @@
         return;
       }
       const body = {name:name.value.trim().slice(0,60), contact:contact.value.trim().slice(0,80),
-        ctype:channel(), comment:'', flowText:'Лист ожидания', promo:'', ref:'', again:false,
+        ctype:channel(), comment:'', flowText:document.querySelector('#join').dataset.state==='january'?'Fit Club · 11 января 2027':'Вопрос о следующем потоке', promo:'', ref:'', again:false,
         consent:consent.checked, hp:one('#website').value, t:elapsed()};
       fields.disabled=true;
       label.textContent='Отправляем…';

@@ -1,0 +1,101 @@
+/* Тот же кремовый фон, винный цвет и золото из основной палитры Fit Club. */
+.hero .hero-text .manifesto{margin-bottom:clamp(12px,1.3vw,24px)}
+.season-summary{display:flex;align-items:center;gap:0 clamp(16px,1.68vw,34px);flex-wrap:wrap;color:var(--wine);margin:0 0 15px}
+.season-summary>span{display:inline-flex;align-items:center;gap:.52em;font-weight:700;line-height:1.26;font-size:clamp(19px,1.82vw,30px);letter-spacing:-.03em}
+.season-summary strong,.season-summary time{white-space:nowrap;letter-spacing:inherit}
+.dot-price{width:.24em;height:.24em;background:currentColor;border-radius:50%}
+.season-summary a,.hero .day-link{font-weight:700;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.season-summary a{font-size:clamp(16px,1.32vw,20px);text-decoration:underline;text-decoration-color:color-mix(in srgb,currentColor 48%,transparent);text-underline-offset:.25em}
+.season-summary a:hover{text-decoration-color:currentColor}
+.hero .hero-actions .enrol-now{position:relative;isolation:isolate;overflow:hidden;padding-inline:clamp(21px,2.1vw,38px);gap:14px}
+.hero .hero-actions .enrol-now svg{transform:rotate(35deg)}
+.hero .hero-actions .enrol-now:is(:hover,:focus-visible) svg{transform:translate(3px,3px) rotate(45deg)}
+.hero .hero-actions .day-link{gap:10px;color:var(--wine)}
+#join #prices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-block:1px solid var(--rule);margin-top:30px;padding:20px 0;gap:0 18px;scroll-margin-top:14px}
+#prices>div{display:flex;flex-direction:column;gap:7px;line-height:1.38;color:var(--ink);font-size:clamp(16px,1.25vw,22px)}
+#prices>div+div{border-left:1px solid var(--rule);padding-left:clamp(14px,1.7vw,34px)}
+#prices strong{font:700 clamp(24px,2.5vw,45px)/1.2 Comfortaa,sans-serif;letter-spacing:-.055em;color:var(--wine);white-space:nowrap}
+#join #promise{margin-top:18px;font-size:clamp(18px,1.38vw,23px)}
+#join-title em{white-space:nowrap}
+#join #received p{margin-block:.8em}
+#signup{scroll-margin-top:16px}
+#signup:focus,#prices:focus{outline:none}
+#join .to-form{width:fit-content;margin-top:18px;min-height:50px;padding:12px 23px;font-size:18px}
+#join .season-details,#join #prices span,#join .answer-step,.price-reminder{font-size:clamp(18px,1.3vw,22px)}
+#join .season-details>div{grid-template-columns:minmax(111px,30%) 1fr}
+#join #fields .form-tag{margin-bottom:0}
+.price-reminder:not([hidden]){display:flex;align-items:center;justify-content:space-between;font-size:17px;gap:0 12px;flex-wrap:wrap}
+.price-reminder a{display:inline-flex;align-items:center;min-height:44px;color:var(--wine);font-weight:700;text-decoration:underline;text-underline-offset:.2em}
+.answer-step{font-size:16px;color:var(--dim);line-height:1.42;margin:0 0 16px}
+.january:not([hidden]){display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:16px;gap:clamp(2px,.38vw,8px)}
+.january button{position:relative;display:grid;gap:1px;justify-content:center;justify-items:center;min-height:62px;padding:6px 0 11px;font-size:15px;line-height:1.24;border:1px solid transparent;color:var(--ink);border-radius:1.45em;font-variant-numeric:tabular-nums}
+.january button strong{font-size:19px;letter-spacing:-.035em}
+.january button.has-session::after{content:"";position:absolute;bottom:6px;width:5px;height:5px;background:currentColor;border-radius:50%}
+.january button[aria-pressed=true]{color:var(--button-text);background:var(--button-fill)}
+.january button:is(:hover,:focus-visible){border-color:var(--wine)}
+.program-picker:has(.january:not([hidden])) .select-caption{margin-top:4px}
+.js .program-picker:has(.january:not([hidden])) .marks{margin-block:0}
+.program-picker:has(.january:not([hidden])) .marks i{opacity:.42}
+.program-picker:has(.january:not([hidden])) .marks i.on{opacity:1}
+@media(min-width:820px) and (min-height:490px) {
+  .hero .hero-text .eyebrow{font-size:clamp(16px,1.21vw,21px)}
+  .hero .hero-actions{column-gap:clamp(14px,1.8vw,40px)}
+  .hero .hero-actions .day-link{width:auto}
+}
+@media(min-width:820px) and (max-width:1070px) and (min-height:490px){
+  .hero .hero-actions{gap:7px 14px}
+  .hero .hero-actions .enrol-now,.hero .hero-actions .day-link{font-size:16px;gap:6px}
+  .hero .hero-actions .enrol-now{padding-inline:13px}
+  .season-summary{margin-bottom:10px;gap:0 12px}
+}
+@media(max-width:819px),(max-height:489px){
+ .hero .hero-text{padding-bottom:18px}
+ #join #prices span{font-size:18px}
+ .hero .workout-peek .peek-arrow{display:none}
+ .hero .workout-peek b{font-size:clamp(15px,4.35vw,18px)}
+ #join .to-form{width:100%}
+  .hero .season-summary{margin-bottom:8px;justify-content:space-between;gap:0 7px}
+  .hero .season-summary>span{font-size:clamp(17px,4.7vw,23px);gap:.46em}
+  .hero .season-summary a{font-size:clamp(15px,4vw,18px)}
+  .hero .hero-actions .day-link{min-height:48px}
+  .hero .hero-actions .enrol-now{min-height:54px}
+  .hero .hero-text .manifesto{margin-bottom:4px}
+}
+@media(max-width:365px){
+  .hero .season-summary{justify-content:space-between;column-gap:6px}
+  .js .hero .workout-peek{gap:4px;padding-inline:5px}
+  .hero .workout-peek b{font-size:15px}
+  .hero .season-summary>span{font-size:16px;gap:.35em}
+  .hero .season-summary a{font-size:14px}
+  #join .season-details>div{grid-template-columns:1fr;gap:2px}
+  #join #prices{grid-template-columns:1fr;gap:16px;padding:14px 0}
+  #prices>div+div{border:0;padding:0}
+  #prices>div{display:grid;grid-template-columns:auto 1fr;gap:12px}
+  .january:not([hidden]){gap:1px}
+  .january button{min-width:0}
+}
+/* Календарь заменяет вторую визуальную шкалу. Для клавиатуры остаётся исходный диапазон. */
+.js .program-picker:has(.january:not([hidden])) .marks:not(:focus-within){
+ position:absolute;inline-size:1px;block-size:1px;min-height:0;clip-path:inset(50%);overflow:hidden
+}
+.js .program-picker:has(.january:not([hidden])) .marks:focus-within{outline:2px solid var(--wine);outline-offset:3px}
+#weeks{padding-top:clamp(40px,5vw,85px)}
+#weeks .program-picker{margin-top:16px}
+@media(min-width:820px) and (min-height:490px) {
+ #weeks .week-text h2{font-size:clamp(40px,4.4vw,82px);text-wrap:balance}
+ #weeks .eyebrow{margin-bottom:11px}
+ #weeks .week-intro{font-size:clamp(18px,1.45vw,22px);margin-top:14px}
+ #weeks .january{margin-top:12px}
+ #join .to-form{display:none}
+}
+@media(prefers-reduced-motion:no-preference){
+ .hero .enrol-now::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:-1;background:linear-gradient(110deg,transparent 25%,#fff3 50%,transparent 75%);transform:translateX(-110%)}
+ .hero .enrol-now:is(:hover,:focus-visible)::before{transform:translateX(110%);transition:transform .68s ease-out}
+ .january button{transition:background .22s ease,color .2s,transform .18s}
+ .january button:active,.hero .enrol-now:active{transform:scale(.965)}
+ @supports(animation-timeline:view()){
+  #prices>div{animation:jan-ink linear both;animation-timeline:view(block);animation-range:entry 0% entry 90%}
+  #prices>div+div{animation-range:entry 10% entry 100%}
+  @keyframes jan-ink{from{transform:translateY(12px);opacity:.64}to{transform:none;opacity:1}}
+ }
+}
