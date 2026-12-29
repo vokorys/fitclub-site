@@ -26,15 +26,15 @@
   <link rel="preload" href="assets/fonts/comfortaa-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/media/katya-hero-960.webp 960w, assets/media/katya-hero-1706.webp 1706w" imagesizes="(min-width: 820px) and (min-height: 490px) 50vw, 100vw">
-  <link rel="stylesheet" href="css/club.css?v=20261229j4">
-  <link rel="stylesheet" href="css/day.css?v=20261229j4">
-  <link rel="stylesheet" href="css/journey.css?v=20261229j4">
-  <link rel="stylesheet" href="css/tempo.css?v=20261229j4">
-  <link rel="stylesheet" href="css/january.css?v=20261229j4">
-  <script src="js/theme.js?v=20261229j4"></script>
-  <script src="js/club.js?v=20261229j4" defer></script>
-  <script src="js/january.js?v=20261229j4" defer></script>
-  <script src="js/waitlist.js?v=20261229j4" defer></script>
+  <link rel="stylesheet" href="css/club.css?v=20261229j5">
+  <link rel="stylesheet" href="css/day.css?v=20261229j5">
+  <link rel="stylesheet" href="css/journey.css?v=20261229j5">
+  <link rel="stylesheet" href="css/tempo.css?v=20261229j5">
+  <link rel="stylesheet" href="css/january.css?v=20261229j5">
+  <script src="js/theme.js?v=20261229j5"></script>
+  <script src="js/club.js?v=20261229j5" defer></script>
+  <script src="js/january.js?v=20261229j5" defer></script>
+  <script src="js/waitlist.js?v=20261229j5" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Course","url":"https://vokorys.github.io/fitclub-site/","image":"https://vokorys.github.io/fitclub-site/assets/media/katya-hero-1706.webp","name":"Fit Club с Катей Лапиной","inLanguage":"ru","audience":{"@type":"Audience","audienceType":"Женщины"},"timeRequired":"P3W","description":"Три недели онлайн для женщин с тренировками, персональным меню и поддержкой тренера.","provider":{"@type":"Organization","name":"Fit Club"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","instructor":{"@type":"Person","name":"Екатерина Лапина"},"courseSchedule":{"@type":"Schedule","repeatFrequency":"P1W","repeatCount":3},"startDate":"2027-01-11","endDate":"2027-01-31","offers":[{"@type":"Offer","name":"Участие в потоке","price":"5000","priceCurrency":"RUB","url":"https://vokorys.github.io/fitclub-site/#prices"},{"@type":"Offer","name":"Для возвращающихся и по акции","price":"3000","priceCurrency":"RUB","url":"https://vokorys.github.io/fitclub-site/#prices"}]}}
   </script>
@@ -149,10 +149,10 @@
             <time datetime="13:10">13:10</time>
             <h3>Вес порции</h3>
             <p class="sample-copy" aria-live="polite" aria-atomic="true">
-              <span>На фото несколько продуктов. Укажи вес огурца и посмотри, как изменятся калории.</span>
+              <span>Выбери продукты на фото и посмотри, как вес порции меняет калорийность.</span>
               <span class="sample-confirmed" aria-hidden="true"><b data-portion-label></b><span>Добавлено в пример отчёта.</span></span>
             </p>
-            <button type="button" class="minor" id="try-photo" aria-haspopup="dialog">Уточнить вес <svg aria-hidden="true"><use href="#go"/></svg></button>
+            <button type="button" class="minor" id="try-photo" aria-haspopup="dialog">Собрать порцию <svg aria-hidden="true"><use href="#go"/></svg></button>
           </article>
           <article data-chapter="2">
             <time datetime="17:30">17:30</time>
@@ -180,11 +180,11 @@
               <span class="demo-amount">≈ 290 ккал</span>
               <span class="demo-metrics"><span><b>36 г</b>Белки</span><span><b>15 г</b>Жиры</span><span><b>4 г</b>Углеводы</span></span>
             </span>
-            <span class="screen plate-demo" data-caption="Вес порции. Уточнить вес огурца">
+            <span class="screen plate-demo" data-caption="Вес порции. Огурец и киви">
               <strong>Что я съела</strong>
-              <span class="demo-meta">Один продукт</span>
+              <span class="demo-meta">Пример расчёта</span>
               <span class="snapshot"><img loading="lazy" src="assets/media/food3.jpg" width="480" height="854" alt=""><i></i></span>
-              <b>Огурец</b><span>Укажи вес в граммах</span>
+              <b>Огурец и киви</b><span data-example-note>Отметь продукты на фото</span>
               <span data-sample-weight>Вес пока не указан</span>
               <span data-sample-state>Черновик</span>
             </span>
@@ -337,7 +337,9 @@
       <div class="offer">
         <p class="eyebrow">11–31 января 2027</p>
         <h2 id="join-title">Идёшь <em>с нами?<svg class="autograph" aria-hidden="true" viewBox="0 0 310 42" preserveAspectRatio="none"><path pathLength="1" d="M3 32C91 13 246 0 241 20C237 48 151 37 199 20Q227 10 304 19L289 7L304 19L283 28"/></svg></em></h2>
-        <div id="prices" tabindex="-1" aria-label="Стоимость участия" role="group"><div><strong>5 000 ₽</strong><span>Полная стоимость за три недели</span></div><div><strong>3 000 ₽</strong><span>Для тех, кто возвращается или участвует по акции</span></div></div><p id="promise">Когда Катя свяжется с тобой, скажи, если ты уже была в Fit Club или пришла по акции. Она подтвердит цену и расскажет, как войти в приложение.</p><a class="button to-form" href="#signup">Оставить заявку <svg aria-hidden="true"><use href="#go"/></svg></a>
+        <div id="prices" tabindex="-1" class="selectable" role="group" aria-labelledby="price-caption"><p id="price-caption">Стоимость за три недели</p><button type="button" disabled class="price-pick78" data-fit-plan="full" aria-controls="promise plan-summary" aria-pressed="false"><span>Полная стоимость</span><strong>5 000 ₽</strong></button>
+<button type="button" disabled class="price-pick78" data-fit-plan="return" aria-controls="promise plan-summary" aria-pressed="false"><span>Уже участвовала</span><strong>3 000 ₽</strong></button>
+<button type="button" disabled class="price-pick78" data-fit-plan="deal" aria-controls="promise plan-summary" aria-pressed="false"><span>По акции</span><strong>3 000 ₽</strong></button></div><p id="promise" aria-live="polite">Если ты уже была в Fit Club или пришла по акции, выбери свой вариант. Катя подтвердит цену до оплаты.</p><a class="button to-form" href="#signup">Оставить заявку <svg aria-hidden="true"><use href="#go"/></svg></a><div class="return78"><a href="https://178-21-11-18.sslip.io/" referrerpolicy="no-referrer">Есть код? Войти в кабинет ↗</a><span>Уже участвовала? В своём кабинете открой «Сегодня» и нажми «Ввести код нового потока».</span></div>
         <dl class="season-details" aria-label="Что входит в программу">
           <div><dt>Три недели</dt><dd>9 домашних тренировок в записи</dd></div>
           <div><dt>Питание</dt><dd>Меню и замены под твою норму</dd></div>
@@ -349,7 +351,7 @@
       <form id="signup" tabindex="-1" aria-describedby="promise" novalidate method="post" autocomplete="off">
         <fieldset id="fields" disabled>
           <legend class="sr">Заявка на январский поток</legend>
-          <p class="form-tag">Заявка на 11 января</p><div class="price-reminder"><strong>3 недели · 5 000 ₽</strong><a href="#prices">Кому за 3 000 ₽?</a></div><p class="answer-step">Катя свяжется с тобой. Сейчас платить не нужно.</p>
+          <p class="form-tag">Заявка на 11 января</p><div class="price-reminder"><strong>3 недели · 5 000 ₽</strong><a href="#prices">Кому за 3 000 ₽?</a></div><span id="plan-summary" role="status" hidden></span><p class="answer-step">Катя свяжется с тобой. Сейчас платить не нужно.</p>
           <div class="field"><label for="name">Как тебя зовут?</label><input id="name" name="name" maxlength="60" required aria-describedby="name-error" placeholder="Имя"><span class="error" id="name-error"></span></div>
           <fieldset id="channels">
             <legend>Куда тебе написать или позвонить?</legend>
@@ -364,7 +366,7 @@
           <div class="consent"><input type="checkbox" name="consent" id="consent" required aria-describedby="consent-error"><label for="consent">Я даю согласие на обработку персональных данных и ознакомилась с политикой</label></div>
           <button type="button" class="text-btn" id="privacy-open">Политика обработки данных</button>
           <span id="consent-error" class="error"></span>
-          <button class="button" type="submit" id="send"><span>Отправить заявку</span><svg aria-hidden="true"><use href="#go"/></svg></button>
+          <div class="consent" id="again78" hidden><input type="checkbox" id="confirm-again78"><label for="confirm-again78">Проверила, что заявка не дошла. Хочу отправить её ещё раз.</label></div><button class="button" type="submit" id="send"><span>Отправить заявку</span><svg aria-hidden="true"><use href="#go"/></svg></button>
         </fieldset>
         <p class="form-fallback">Можно оставить заявку в чате с Катей через <a target="_blank" rel="noopener noreferrer" href="https://t.me/catherina2442">Telegram</a> или <a target="_blank" rel="noopener noreferrer" href="https://vk.me/fitclub_marafon">ВКонтакте</a>.</p>
         <p class="error" role="alert" tabindex="-1" id="send-error"></p>
@@ -395,7 +397,7 @@
           </a>
   <a class="minor" href="#join"><span data-join>Как участвовать</span><svg aria-hidden="true"><use href="#go"/></svg></a></div><div class="wrap foot-notes"><button type="button" id="policy-link" class="text-btn">Политика обработки данных</button><a href="#terms-info">Условия участия</a><p>Instagram принадлежит компании Meta, признанной в РФ экстремистской и запрещённой.</p></div><noscript><details class="wrap policy-summary"><summary>Политика обработки данных</summary><h3>Кто обрабатывает данные</h3><p>Организатор Fit Club, ИП Кожина Е. Р. По вопросам данных напиши Кате в <a target="_blank" rel="noopener noreferrer" href="https://t.me/catherina2442">Telegram</a> или <a target="_blank" rel="noopener noreferrer" href="https://vk.me/fitclub_marafon">ВКонтакте</a>.</p>
   <h3>Зачем нужны данные</h3><p>Имя, выбранный канал связи и контакт нужны для ответа на заявку и сообщения о старте следующего потока. Подписки на рекламные рассылки нет. Не указывай сведения о здоровье.</p>
-  <h3>Как передаётся заявка</h3><p>При отправке формы имя, контакт, канал связи, отметка согласия и время заполнения передаются через Cloudflare Workers организатору в Telegram. Серверы этих сервисов могут находиться за пределами России. Можно обойтись без формы и написать во ВКонтакте.</p>
+  <h3>Как передаётся заявка</h3><p>При отправке формы имя, контакт, канал связи, выбранная цена (если указана), отметка согласия и время заполнения передаются через Cloudflare Workers организатору в Telegram. Серверы этих сервисов могут находиться за пределами России. Можно обойтись без формы и написать во ВКонтакте.</p>
   <h3>Срок и отзыв согласия</h3><p>Данные нужны до решения вопроса о записи или до отзыва согласия. Для уточнения, удаления или отзыва согласия напиши организатору по указанным выше контактам.</p>
   <h3>В браузере</h3><p>Сайт запоминает выбранную тему. Черновик контакта хранится в памяти открытой страницы до отправки или перезагрузки. Рекламные счётчики не подключены.</p>
   </details></noscript></footer>
@@ -421,7 +423,7 @@
   <div class="home-heading"><h2 id="privacy-title" tabindex="-1">Политика обработки данных</h2><button class="close" type="button" aria-label="Закрыть" data-close><span></span></button></div>
   <h3>Кто обрабатывает данные</h3><p>Организатор Fit Club, ИП Кожина Е. Р. По вопросам данных напиши Кате в <a target="_blank" rel="noopener noreferrer" href="https://t.me/catherina2442">Telegram</a> или <a target="_blank" rel="noopener noreferrer" href="https://vk.me/fitclub_marafon">ВКонтакте</a>.</p>
   <h3>Зачем нужны данные</h3><p>Имя, выбранный канал связи и контакт нужны для ответа на заявку и сообщения о старте следующего потока. Подписки на рекламные рассылки нет. Не указывай сведения о здоровье.</p>
-  <h3>Как передаётся заявка</h3><p>При отправке формы имя, контакт, канал связи, отметка согласия и время заполнения передаются через Cloudflare Workers организатору в Telegram. Серверы этих сервисов могут находиться за пределами России. Можно обойтись без формы и написать во ВКонтакте.</p>
+  <h3>Как передаётся заявка</h3><p>При отправке формы имя, контакт, канал связи, выбранная цена (если указана), отметка согласия и время заполнения передаются через Cloudflare Workers организатору в Telegram. Серверы этих сервисов могут находиться за пределами России. Можно обойтись без формы и написать во ВКонтакте.</p>
   <h3>Срок и отзыв согласия</h3><p>Данные нужны до решения вопроса о записи или до отзыва согласия. Для уточнения, удаления или отзыва согласия напиши организатору по указанным выше контактам.</p>
   <h3>В браузере</h3><p>Сайт запоминает выбранную тему. Черновик контакта хранится в памяти открытой страницы до отправки или перезагрузки. Рекламные счётчики не подключены.</p>
   <button class="button" type="button" data-close>Понятно</button>
@@ -435,17 +437,14 @@
 </dialog>
 <dialog id="portion" aria-labelledby="portion-title">
   <div class="sheet portion-sheet">
-    <div class="home-heading"><p class="eyebrow">Вес порции</p><button class="close" type="button" data-close aria-label="Закрыть без изменений"><span></span></button></div>
-    <h2 id="portion-title">Уточни вес</h2>
-    <p>Укажи вес огурца. Здесь считаем только его, без остальных продуктов на тарелке.</p>
-    <div class="sample-product">
-      <img src="assets/media/food3.jpg" width="480" height="854" alt="Ломтики огурца на тарелке" loading="lazy">
-      <label for="grams">Огурец <b id="gram-label">100 г</b></label>
-      <input type="range" min="10" max="300" step="5" value="100" id="grams" aria-label="Вес огурца в граммах">
-    </div>
-    <output id="portion-result" for="grams" aria-live="polite"></output>
+    <div class="home-heading"><h2 id="portion-title">Что ты съела?</h2><button class="close" type="button" data-close aria-label="Закрыть без изменений"><span></span></button></div>
+    <p class="sample-info78">Выбери продукты и вес для примера.</p>
+<section data-sample-row="cucumber" aria-label="Огурец с кожурой"><div class="sample-head78"><label><input type="checkbox" data-food-check checked><span class="sample-crop78"><img src="assets/media/food3.jpg" width="480" height="854" alt="" loading="lazy"></span>Огурец</label><b data-mass id="gram-label">100 г</b></div><div class="measure78"><button type="button" aria-label="Уменьшить вес на 5 граммов. Огурец с кожурой" data-bump="-5">−5</button><input type="range" min="10" max="300" step="1" value="100" id="grams" aria-label="Огурец с кожурой. Вес в граммах"><button type="button" aria-label="Увеличить вес на 5 граммов. Огурец с кожурой" data-bump="5">+5</button></div><button type="button" data-size aria-pressed="false">½ чашки ≈ 52 г</button></section>
+<section data-sample-row="kiwi" aria-label="Мякоть киви"><div class="sample-head78"><label><input type="checkbox" data-food-check ><span class="sample-crop78"><img src="assets/media/food3.jpg" width="480" height="854" alt="" loading="lazy"></span>Киви</label><b data-mass>69 г</b></div><div class="measure78"><button type="button" aria-label="Уменьшить вес на 5 граммов. Мякоть киви" data-bump="-5">−5</button><input type="range" min="10" max="300" step="1" value="69" id="fruit-grams" aria-label="Мякоть киви. Вес в граммах"><button type="button" aria-label="Увеличить вес на 5 граммов. Мякоть киви" data-bump="5">+5</button></div><button type="button" data-size aria-pressed="false">1 плод ≈ 69 г</button></section>
+    <b id="detail78">Перекус</b>
+    <output id="portion-result" for="grams fruit-grams" aria-live="polite"></output>
     <div class="portion-bill">
-      <div><span id="pair-label">Завтрак и огурец</span><b id="pair-total"></b></div>
+      <div><span id="pair-label">Завтрак с перекусом</span><b id="pair-total"></b></div>
       <div class="pair-line" aria-hidden="true"><i></i><i></i></div>
     </div>
     <button class="button" id="accept-portion" type="button">Добавить в пример отчёта</button>

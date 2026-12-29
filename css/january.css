@@ -99,3 +99,90 @@
   @keyframes jan-ink{from{transform:translateY(12px);opacity:.64}to{transform:none;opacity:1}}
  }
 }
+
+/* Редактируемые цвета из темы страницы. Устройство и фото Кати остаются исходными. */
+#portion .portion-sheet{gap:13px}
+#portion #portion-title{font-size:clamp(25px,6.3vw,34px);line-height:1.15}
+#portion .portion-sheet>p.sample-info78{font-size:18px;line-height:1.35;color:var(--dim);margin:0}
+#portion [data-sample-row]{border:1px solid var(--rule);border-radius:20px;display:grid;gap:4px;padding:12px;background:var(--lift)}
+#portion [data-enabled=true]{border-color:var(--wine)}
+.sample-head78{display:flex;align-items:center;gap:6px;min-width:0;justify-content:space-between}
+.sample-head78 label{display:flex;align-items:center;gap:10px;flex:auto;min-height:44px;font-weight:700;font-size:18px;cursor:pointer;line-height:1.25;color:var(--ink)}
+.sample-crop78{position:relative;display:block;width:46px;height:46px;overflow:hidden;border-radius:14px;flex:none}
+#portion .sample-crop78 img{display:block;position:absolute;left:0;top:0;width:254%;max-width:none;height:auto;transform:translate(-14%,-6%)}
+.sample-head78 input{appearance:auto;margin:0;flex:none;width:20px;height:20px;accent-color:var(--wine)}
+.sample-head78 [data-mass]{font-size:19px;color:var(--wine);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+#portion [data-enabled=false] [data-mass],#portion [data-enabled=false] .measure78,#portion [data-enabled=false] [data-size]{display:none}
+#portion [data-sample-row=kiwi] .sample-crop78 img{width:363%;transform:translate(-72%,-40%)}
+#portion .measure78{display:grid;grid-template-columns:52px minmax(0,1fr) 52px;align-items:center;gap:12px}
+#portion .measure78 button,#portion [data-size]{background:var(--paper);color:var(--wine);border-radius:16px;min-height:44px;font-size:18px;font-weight:700;line-height:1.22}
+#portion [data-size]{width:100%;font-size:17px}
+#portion [data-size][aria-pressed=true]{background:var(--button-fill);color:var(--button-text)}
+#portion .measure78 button:disabled{opacity:.42}
+#portion .measure78 input{width:100%;min-width:0;height:44px;accent-color:var(--wine);padding:0;margin:0;cursor:pointer}
+#portion-result{gap:4px;grid-template-columns:1fr 1fr 1fr 1.28fr}
+#portion .portion-bill{gap:6px}
+#portion .portion-bill>div:first-child{flex-wrap:wrap}
+#portion #accept-portion{min-height:48px}
+#portion #clear-portion{min-height:44px}
+#portion #accept-portion[disabled]{opacity:.55}
+#join #prices{display:grid;grid-template-columns:1fr;gap:8px;padding:14px 0;margin-top:22px}
+#join .price-pick78{display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;padding:12px 15px;min-height:52px;color:var(--ink);border:1px solid var(--rule);border-radius:18px;gap:8px}
+#join .price-pick78 span{font-size:18px;font-weight:650;line-height:1.24}
+#join .price-pick78 strong{font:700 clamp(18px,2.1vw,25px)/1.24 Comfortaa,sans-serif;letter-spacing:-.05em}
+#join .price-pick78[aria-pressed=true]{background:var(--button-fill);color:var(--button-text);border-color:var(--button-fill)}
+#join .price-pick78[aria-pressed=true] strong{color:inherit}
+#price-caption{color:var(--dim);font-size:18px;margin:0 0 2px}
+#join #prices .price-pick78:disabled{opacity:1;cursor:auto}
+#join #promise{margin:18px 0;line-height:1.4;font-size:18px}
+#join .return78{margin:15px 0 22px;display:grid;gap:6px;color:var(--ink);font-size:18px;line-height:1.38}
+.return78 a{display:inline-flex;align-items:center;justify-self:start;gap:8px;font-size:18px;min-height:44px;font-weight:700;color:var(--wine);text-decoration:underline;text-underline-offset:.2em}
+#plan-summary:not([hidden]){display:block;margin:0 0 5px;color:var(--wine);font-weight:700;font-size:17px}
+#join #again78[hidden]{display:none}
+#join #again78:not([hidden]){margin:8px 0 14px}
+#join #prices.selectable .price-pick78:not(:disabled){cursor:pointer}
+.price-pick78:focus-visible,#portion .measure78 button:focus-visible,#portion [data-size]:focus-visible{outline:3px solid var(--wine);outline-offset:3px}
+@media(min-width:820px) and (min-height:490px){.enrol:has(.return78){align-items:start}}
+@media(max-width:385px){
+ #join .price-pick78{gap:8px;padding:11px 10px}
+ #portion .portion-sheet{padding:14px;gap:9px}
+ #portion [data-sample-row]{padding:9px 10px}
+ #portion .sample-head78{flex-wrap:wrap}
+ #portion .sample-head78 label{gap:6px}
+ #portion .sample-crop78{width:38px;height:38px;border-radius:11px}
+ #portion .sample-head78 [data-mass]{font-size:17px}
+ #portion-result{grid-template-columns:.9fr 1fr 1fr 1.26fr;font-size:14px;gap:3px}
+ #portion-result span{display:flex;flex-flow:column;align-items:start}
+}
+#portion #detail78{font:700 18px/1.26 Manrope,sans-serif;color:var(--ink)}
+#portion .home-heading{position:sticky;top:0;background:var(--paper);z-index:3;gap:6px}
+#portion .home-heading .close{flex:none}
+#portion .home-heading h2{margin:0}
+#portion #accept-portion{position:sticky;bottom:0;z-index:2;box-shadow:0 10px 0 7px var(--paper)}
+#portion .measure78,#portion .sample-head78,#portion [data-size]{scroll-margin-block:65px}
+#portion .portion-bill>div:first-child{gap:4px 8px;line-height:1.28}
+#portion .sample-head78 label:focus-within{outline:2px solid var(--wine);outline-offset:1px;border-radius:8px}
+#portion .sample-head78 input:not(:focus-visible){outline:0}
+#portion .sample-head78 label:has(input:not(:focus-visible)){outline:0}
+@media(max-height:795px),(max-width:385px){
+ #portion{max-height:96dvh}
+ #portion .portion-sheet{padding:10px 12px;gap:7px}
+ #portion .portion-sheet>p.sample-info78{font-size:16px}
+ #portion [data-sample-row]{padding:6px 9px;gap:1px}
+ #portion .portion-bill{gap:5px}
+ #portion #accept-portion{min-height:44px;font-size:16px}
+ #portion .sample-crop78{width:39px;height:39px}
+ #portion [data-size]{font-size:16px}
+ #portion #portion-result b{font-size:16px}
+ #portion #detail78{font-size:16px}
+}
+@media(max-width:359px){
+ #portion .measure78{grid-template-columns:44px minmax(0,1fr) 44px;gap:8px}
+ #portion .sample-head78 label{font-size:17px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .price-pick78,.measure78 button,#portion [data-size]{transition:color .18s ease,background .18s ease,transform .15s ease}
+ .price-pick78:not(:disabled):active,.measure78 button:active,#portion [data-size]:active{transform:scale(.975)}
+ #portion [data-enabled=true] .measure78{animation:weight78 .22s ease-out both}
+ @keyframes weight78{from{transform:translateY(-4px);opacity:.2}to{transform:none;opacity:1}}
+}

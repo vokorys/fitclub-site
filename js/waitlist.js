@@ -30,6 +30,12 @@
     phone:['Телефон','Номер с кодом страны']
   };
   let busy = false, done = false, selected = channel();
+  const again78=one('#again78'),repeat78=one('#confirm-again78');
+  function lost78(){
+    again78.hidden=false;repeat78.checked=false;
+    feedback.textContent='Ответ не пришёл. Заявка могла дойти. Сначала уточни у Кати, получила ли она её.';
+  }
+  repeat78.addEventListener('change',()=>{one('#send').disabled=busy||!repeat78.checked});
   const drafts = new Map();
   function invalid(input,message) {
     one('#'+input.id+'-error').textContent = message;
@@ -69,7 +75,7 @@
   }
   form.addEventListener('submit',async e=>{
     e.preventDefault();
-    if (done || busy) return;
+    if (done || busy || (!again78.hidden&&!repeat78.checked)) return;
     feedback.textContent='';
     if(!validate())return;
     if(one('#website').value || !production()) {
@@ -80,6 +86,8 @@
     busy=true;
     form.setAttribute('aria-busy','true');
     const send=one('#send'), label=one('#send span'), caption=label.textContent;
+    const january78=one('#join').dataset.state==='january';
+    const changed78=()=>{window.dispatchEvent(new Event('fit-season'));return january78&&one('#join').dataset.state!=='january'};
     send.disabled=true;
     label.textContent='Готовим заявку…';
     let timeout;
@@ -94,33 +102,43 @@
         feedback.textContent='На этой странице отправка недоступна. Напиши Кате напрямую.';
         return;
       }
+      if(changed78()){
+        feedback.textContent='Январский поток уже начался. Заявка не отправлена. Можно узнать о следующем наборе.';
+        return;
+      }
+      const price=one('#join').dataset.fitPlan;
+      const quote=['return','deal'].includes(price)?' · уточнить 3 000 ₽':price==='full'?' · уточнить 5 000 ₽':'';
       const body = {name:name.value.trim().slice(0,60), contact:contact.value.trim().slice(0,80),
-        ctype:channel(), comment:'', flowText:document.querySelector('#join').dataset.state==='january'?'Fit Club · 11 января 2027':'Вопрос о следующем потоке', promo:'', ref:'', again:false,
+        ctype:channel(), comment:'', flowText:document.querySelector('#join').dataset.state==='january' && Date.now()<Date.parse('2027-01-11T00:00:00+03:00')?'Fit Club · 11 января 2027'+quote:'Вопрос о следующем потоке', promo:'', ref:'', again:false,
         consent:consent.checked, hp:one('#website').value, t:elapsed()};
       fields.disabled=true;
       label.textContent='Отправляем…';
       const controller=new AbortController();
       timeout=setTimeout(()=>controller.abort(),20000);
+      if(!again78.hidden)repeat78.checked=false;
       const answer=await fetch('https://fitclub-tg.syrokov.workers.dev/lead',{
         method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),
         mode:'cors',credentials:'omit',cache:'no-store',redirect:'error',referrerPolicy:'no-referrer',signal:controller.signal
       });
       if(answer.status===429)feedback.textContent='Слишком много попыток. Подожди немного или напиши Кате напрямую.';
       else if(answer.ok && (await answer.json()).ok===true){
-        done=true;
+        done=true;again78.hidden=true;
         drafts.clear();
         form.reset();
         fields.hidden=true;
         response.hidden=false;
-      }else feedback.textContent='Сервис не подтвердил заявку. Проверь контакт или напиши Кате напрямую.';
+      }else if(answer.status>=500||answer.ok)lost78();
+      else feedback.textContent='Сервис не подтвердил заявку. Проверь контакт или напиши Кате напрямую.';
     }catch{
-      feedback.textContent='Ответ не пришёл. Возможно, заявка уже у Кати. Уточни у неё в чате, прежде чем отправлять ещё раз.';
+      lost78();
     }finally{
       clearTimeout(timeout);
       busy=false;
       fields.disabled=false;
-      send.disabled=false;
-      label.textContent=caption;
+      send.disabled=!again78.hidden&&!repeat78.checked;
+      const crossed78=changed78();
+      label.textContent=crossed78?'Узнать о наборе':caption;
+      if(done&&crossed78)one('#received p').textContent='Заявка на январский поток отправлена. Катя свяжется с тобой и уточнит, можно ли ещё присоединиться.';
       form.removeAttribute('aria-busy');
       if(!done&&!feedback.textContent)return;
       const target=done?response:feedback;
