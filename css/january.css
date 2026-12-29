@@ -1127,3 +1127,102 @@ footer .foot-notes{font-size:16px;line-height:1.41}
 @media(max-width:539px) and (max-height:690px){
  #main #day .device .screen.plate-demo .ingredients79{width:min(100%,max(230px,calc((100svh - 503px)*1.66)))}
 }
+
+#mast.under.past79{background:var(--paper);backdrop-filter:none;-webkit-backdrop-filter:none;transition:none}
+/* 11–31 января. Один и тот же кадр программы в обеих темах. */
+#main #weeks{display:block;padding-block:clamp(50px,5.75vw,94px)}
+#main #weeks .week-text{display:grid;grid-template-columns:minmax(0,1fr);align-content:start}
+#main #weeks .week-text>*{min-width:0;grid-column:1}
+#main #weeks .week-text h2{font-size:clamp(39px,5.26vw,87px);letter-spacing:-.058em;line-height:1.04}
+#main #weeks .week-text h2 em{display:inline;margin:0}
+#main #weeks .week-intro{max-width:29em;margin:16px 0 0;text-wrap:pretty;line-height:1.4}
+#main #weeks .program-picker{margin-top:16px;scroll-margin-block-start:12px}
+#main #weeks .week-select button{display:grid;justify-items:center;gap:3px;padding:8px 0 12px;color:var(--dim)}
+#main #weeks .week-select button span{font-size:clamp(14px,1.08vw,17px);font-weight:550}
+#main #weeks .week-select button b{font-size:clamp(18px,1.46vw,23px);font-weight:650;letter-spacing:-.035em;color:var(--ink)}
+#main #weeks .week-select button[aria-pressed=true] :is(span,b){color:var(--accent79)}
+#main #weeks .january{gap:1px;margin-block:12px 4px}
+#main #weeks .january button{gap:2px;min-height:77px;justify-content:stretch;grid-template-columns:minmax(0,1fr);border-radius:16px;padding:6px 0;align-content:center}
+#main #weeks .january button strong{font-size:clamp(20px,1.6vw,26px);font-weight:700}
+#main #weeks .january button::after{content:attr(data-duration);position:static;background:none;width:auto;height:auto;min-height:1.2em;line-height:1.2;font-size:clamp(13px,1.08vw,17px);font-weight:650;letter-spacing:-.03em;white-space:nowrap;color:var(--accent79)}
+#main #weeks .january button[aria-pressed=true]::after{color:inherit}
+#main #weeks .week-media{position:relative;max-width:none;top:auto;margin:8px 0 0;gap:0;isolation:isolate;width:100%}
+#main #weeks .week-frame{clip-path:none;container-type:inline-size;display:flex;align-items:flex-end;aspect-ratio:auto;height:clamp(150px,47vw,240px);max-height:none;background:#42182a;overflow:hidden}
+#main #weeks .week-frame>img{position:absolute;inset:0 0 0 auto;z-index:0;object-fit:cover;object-position:50% 32%;width:65%;height:100%;margin:0;transform:none}
+#main #weeks .week-frame::after{content:'';position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,#391420 0%,#501d2d 35%,rgba(75,26,43,.82) 48%,rgba(76,29,46,.23) 55%,transparent 65%)}
+#main #weeks .week-frame .moment81{z-index:2;display:grid;gap:4px;padding:5.2cqw;max-width:56%;color:#fffaf6;font-size:clamp(16px,4.7cqw,20px);line-height:1.23;font-weight:600;letter-spacing:-.02em;align-self:center}
+#main #weeks [data-date81]{font-variant-numeric:tabular-nums;white-space:nowrap;color:#ffe4ce}
+#main #weeks .moment81 strong{font:700 clamp(46px,15cqw,81px)/1.07 Comfortaa,sans-serif;letter-spacing:-.077em;white-space:nowrap}
+#main #weeks .moment81 strong small{font-size:.53em;letter-spacing:-.055em;font-weight:600}
+#main #weeks .extra81{font-size:clamp(14px,4.05cqw,17px);line-height:1.28;color:#fff4ea;max-width:17em;font-weight:500;letter-spacing:-.018em}
+#main #weeks .week-frame:not([data-plan=video]) strong{font-size:clamp(27px,8.5cqw,50px)}
+#main #weeks .day-detail{margin:19px 0 0;min-height:0;display:flex;gap:9px;align-items:center;color:var(--accent79);font-weight:650}
+#main #weeks .day-detail svg{color:inherit;width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;flex:none}
+#main #weeks .day-detail:not(.rest-day) .rest,#main #weeks .day-detail.rest-day .training{display:none}
+#main #weeks .session{border:0;padding:0;min-height:0;margin:6px 0 0;line-height:1.34;gap:8px}
+#main #weeks #session-title{font:700 clamp(21px,1.75vw,29px)/1.23 Manrope,sans-serif;letter-spacing:-.03em}
+#main #weeks #session-kit{color:var(--dim);line-height:1.4;text-wrap:pretty}
+#main #weeks #session-note{position:absolute;clip-path:inset(100%);height:1px;width:1px;overflow:hidden;white-space:nowrap}
+#main #weeks .timeline{margin-top:20px}
+#main #weeks .timeline li{padding-block:18px 10px}
+#main #weeks .timeline h3{margin:0 0 7px;font:700 clamp(19px,1.5vw,25px)/1.25 Manrope,sans-serif;letter-spacing:-.03em}
+#main #weeks .timeline h3 span{color:inherit;font:inherit;letter-spacing:inherit}
+#main #weeks .timeline p{line-height:1.41;text-wrap:pretty}
+#main #weeks .actions81{display:flex;gap:0 32px;align-items:center;flex-wrap:wrap;margin-top:8px}
+#main #weeks .actions81 .minor{margin:0}
+#main #weeks .actions81 .workout-peek{gap:6px;min-height:48px;color:var(--accent79)}
+html:not(.js) #main #weeks :is(.moment81,.day-detail){display:none}
+html:not(.js) #main #weeks .week-frame:after{display:none}
+html:not(.js) #main #weeks .week-frame img{width:100%}
+@media(min-width:820px){
+ #main #weeks .week-text{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);column-gap:7.3%;align-items:start}
+ #main #weeks .week-media{position:sticky;grid-column:2;grid-row:1/10;top:calc(var(--bar) + 32px);margin:0}
+ #main #weeks .week-frame{height:clamp(420px,min(81svh,55vw),870px)}
+ #main #weeks .week-frame>img{width:100%;object-position:50% 37%}
+ #main #weeks .week-frame::after{background:linear-gradient(0deg,#240c16f0,rgba(45,12,23,.85) 13%,rgba(37,13,22,.72) 33%,transparent 50%)}
+ #main #weeks .week-frame .moment81{max-width:none;align-self:flex-end;font-size:clamp(19px,4.4cqw,29px);gap:10px;padding:6.7cqw}
+ #main #weeks .moment81 strong{font-size:clamp(55px,17.5cqw,128px)}
+ #main #weeks .week-frame:not([data-plan=video]) strong{font-size:clamp(43px,13cqw,97px)}
+ #main #weeks .extra81{font-size:clamp(17px,3.54cqw,23px);max-width:20em}
+ #main #weeks .week-text h2{font-size:clamp(34px,4.04vw,83px)}
+}
+@media(max-width:819px){
+ #main #weeks .week-text{max-width:620px;margin-inline:auto}
+ #main #weeks .week-text .eyebrow{margin-bottom:13px}
+ #main #weeks .week-intro{display:block;max-width:26em;margin:10px 0 0}
+ #main #weeks .program-picker{margin-top:12px}
+ #main #weeks .week-select button{padding:7px 0 10px}
+ #main #weeks .week-select button b{font-size:clamp(16px,4.45vw,19px)}
+ #main #weeks .january button{min-height:72px;gap:1px}
+ #main #weeks .week-text h2{font-size:clamp(27px,8.25vw,47px)}
+ #main #weeks .day-detail{margin-top:15px}
+ #main #weeks .timeline li{padding-top:15px}
+ #main #weeks .session,#main #weeks .timeline{font-size:18px}
+}
+@media(max-width:359px){
+ #main #weeks .january button::after{font-size:12px;letter-spacing:-.05em}
+ #main #weeks .week-text h2{font-size:8.3vw}
+ #main #weeks .extra81{font-size:13px}
+}
+@media(prefers-reduced-motion:no-preference){
+ .js #main #weeks .week-frame>img{transform:translateX(calc(var(--shift81,0)*.68%)) scale(1.055);transition:transform .65s var(--curve79)}
+ .js #main #weeks .week-frame[data-plan=rest]>img{transform:translateX(calc(var(--shift81,0)*.68%)) scale(1.11)}
+ .js #main #weeks .week-frame[data-plan=summary]>img{transform:scale(1.02)}
+}
+/* Узкое изображение телефона на планшете. Читаемость цифр без смены размеров между главами. */
+@media(min-width:540px) and (max-width:819px){
+ #main #day .device .screen.plate-demo{padding-inline:3.6cqw}
+ #main #day .device .screen.plate-demo .journal80{padding:4.2cqw}
+ #main #day .device .screen.plate-demo .head80{font-size:clamp(14px,6.6cqw,18px)}
+ #main #day .device .screen.plate-demo .nutrients80{font-size:clamp(12px,6cqw,16px)}
+ #main #day .device .screen.plate-demo .nutrients80 b{font-size:clamp(15px,7.6cqw,20px)}
+}
+@media(min-width:540px) and (max-width:819px) and (min-height:850px){
+ #main #day .day-wrap .device{min-width:clamp(238px,28svh,302px)}
+ #main #day .day-wrap .handset .magnifier{left:calc(50% + clamp(119px,14svh,151px) + 10px)}
+ #main #day .device .screen.report-demo{gap:2.1cqw}
+ #main #day .device .screen.report-demo .demo-meta{margin-bottom:1cqw}
+ #main #day .device .screen.report-demo .demo-line{padding:1.9cqw 0}
+ #main #day .device .screen.report-demo .demo-question{margin-top:1.5cqw;padding:4cqw 5cqw;line-height:1.28}
+ #main #day .device .screen.report-demo .demo-question b{margin-bottom:1.5cqw}
+}

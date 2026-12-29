@@ -26,15 +26,15 @@
   <link rel="preload" href="assets/fonts/comfortaa-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" as="image" type="image/webp" imagesrcset="assets/media/katya-hero-960.webp 960w, assets/media/katya-hero-1706.webp 1706w" imagesizes="(min-width: 820px) 68vw, 100vw">
-  <link rel="stylesheet" href="css/club.css?v=20261229j7">
-  <link rel="stylesheet" href="css/day.css?v=20261229j7">
-  <link rel="stylesheet" href="css/journey.css?v=20261229j7">
-  <link rel="stylesheet" href="css/tempo.css?v=20261229j7">
-  <link rel="stylesheet" href="css/january.css?v=20261229j7">
-  <script src="js/theme.js?v=20261229j7"></script>
-  <script src="js/club.js?v=20261229j7" defer></script>
-  <script src="js/january.js?v=20261229j7" defer></script>
-  <script src="js/waitlist.js?v=20261229j7" defer></script>
+  <link rel="stylesheet" href="css/club.css?v=20261229j8">
+  <link rel="stylesheet" href="css/day.css?v=20261229j8">
+  <link rel="stylesheet" href="css/journey.css?v=20261229j8">
+  <link rel="stylesheet" href="css/tempo.css?v=20261229j8">
+  <link rel="stylesheet" href="css/january.css?v=20261229j8">
+  <script src="js/theme.js?v=20261229j8"></script>
+  <script src="js/club.js?v=20261229j8" defer></script>
+  <script src="js/january.js?v=20261229j8" defer></script>
+  <script src="js/waitlist.js?v=20261229j8" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Course","url":"https://vokorys.github.io/fitclub-site/","image":"https://vokorys.github.io/fitclub-site/assets/media/katya-hero-1706.webp","name":"Fit Club с Катей Лапиной","inLanguage":"ru","audience":{"@type":"Audience","audienceType":"Женщины"},"timeRequired":"P3W","description":"Три недели онлайн для женщин с тренировками, персональным меню и поддержкой тренера.","provider":{"@type":"Organization","name":"Fit Club"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","instructor":{"@type":"Person","name":"Екатерина Лапина"},"courseSchedule":{"@type":"Schedule","repeatFrequency":"P1W","repeatCount":3},"startDate":"2027-01-11","endDate":"2027-01-31","offers":[{"@type":"Offer","name":"Участие в потоке","price":"5000","priceCurrency":"RUB","url":"https://vokorys.github.io/fitclub-site/#prices"},{"@type":"Offer","name":"Для возвращающихся и по акции","price":"3000","priceCurrency":"RUB","url":"https://vokorys.github.io/fitclub-site/#prices"}]}}
   </script>
@@ -164,7 +164,7 @@
             </span>
             <span class="screen plate-demo" data-caption="Вес порции. Огурец и киви">
               <strong>Что я съела</strong>
-              <span class="demo-meta">Пример расчёта</span>
+              <span class="demo-meta">Считаем отмеченное</span>
               <span class="ingredients79"><img loading="lazy" decoding="async" src="assets/media/food3.jpg" width="480" height="854" alt="Два продукта на тарелке Кати"><span class="cucumber79">Огурец</span><span class="kiwi79">Киви</span></span>
               <b>Огурец и киви</b><span data-example-note>Пример расчёта</span>
               <span class="sr" data-sample-weight>Вес пока не указан</span>
@@ -202,13 +202,13 @@
   <section id="weeks" class="wrap weeks" aria-labelledby="weeks-title">
     <div class="week-text">
       <p class="eyebrow">Январь 2027 <span class="beats" aria-hidden="true"></span></p>
-      <h2 id="weeks-title">Три недели <em>по дням</em></h2>
-      <p class="week-intro"><span class="choose-day">Выбери дату. Точкой отмечены тренировки.</span><span class="static-program">Девять домашних занятий в записи. Видео длятся от 18 до 36 минут. Для большинства занятий нужны коврик, резинка и гантели.</span></p>
+      <h2 id="weeks-title">План <em>на три недели</em></h2>
+      <p class="week-intro"><span class="choose-day">Занимайся по записи, когда удобно. Под датой — длина видео.</span><span class="static-program">Девять домашних занятий в записи. Видео длятся от 18 до 36 минут. Для большинства занятий нужны коврик, резинка и гантели.</span></p>
       <div class="program-picker">
         <div class="week-select" role="group" aria-label="Выбери неделю">
-          <button type="button" aria-controls="session week-plan" data-week="0" aria-pressed="true">Неделя 1</button>
-          <button type="button" aria-controls="session week-plan" data-week="1" aria-pressed="false">Неделя 2</button>
-          <button type="button" aria-controls="session week-plan" data-week="2" aria-pressed="false">Неделя 3</button>
+          <button type="button" aria-controls="session week-plan" data-week="0" aria-pressed="true"><span>Неделя 1</span><b>Цель</b></button>
+          <button type="button" aria-controls="session week-plan" data-week="1" aria-pressed="false"><span>Неделя 2</span><b>Свой ритм</b></button>
+          <button type="button" aria-controls="session week-plan" data-week="2" aria-pressed="false"><span>Неделя 3</span><b>Итоги</b></button>
         </div>
         <div class="january" aria-label="Дни выбранной недели в январе" role="group" hidden></div>
         <div class="measure progress-mobile">
@@ -219,25 +219,33 @@
           </div>
           <div class="marks"><input class="seek-day" id="program-day" type="range" min="1" max="21" value="1" aria-label="День марафона" aria-controls="session week-plan"></div>
         </div>
-        <div class="day-detail" aria-live="polite" aria-atomic="true">
+        
+      </div>
+      <div class="week-media">
+        <div class="week-frame">
+          <img src="assets/media/katya-week-1706.webp" srcset="assets/media/katya-week-960.webp 960w, assets/media/katya-week-1706.webp 1706w" sizes="(min-width:820px) 40vw, (min-width:540px) 470px, 90vw" loading="lazy" alt="Катя на открытой тренировочной площадке" width="1706" height="2560">
+          <div class="moment81" aria-hidden="true">
+            <span data-date81></span>
+            <strong><span data-reading81></span><small data-unit81> мин</small></strong>
+            <span class="extra81">Паузы и повторы — отдельно</span>
+          </div>
+        </div>
+      </div>
+      <div class="day-detail" aria-live="polite" aria-atomic="true">
           <svg aria-hidden="true" viewBox="0 0 24 24"><g class="training" transform="rotate(-35 12 12)"><path d="M6.5 12h11M1.5 10v4m21-4v4"/><rect x="3" y="6" width="4" height="12" rx="1.7"/><rect x="17" y="6" width="4" height="12" rx="1.7"/></g><g class="rest"><path d="M3 19C5 6 14 10 20 3C22 19 14 22 7 19M3 22L15 12"/></g></svg>
           <span class="week-caption">Тренировка 1</span>
         </div>
-      </div>
       <div class="session" id="session" aria-live="polite" aria-atomic="true">
-        <p id="session-title"></p><p id="session-kit"></p><p id="session-note"></p>
+        <p id="session-title"></p><p id="session-kit"></p><p id="session-note" class="sr"></p>
       </div>
       <ol class="timeline" id="week-plan">
         <li class="active"><div><h3><span>Неделя 1 · </span>Знакомство</h3><p>В начале марафона ты заполняешь анкету и вместе с Катей выбираешь цель. Первые замеры — по желанию.</p></div></li>
         <li><div><h3><span>Неделя 2 · </span>Свой ритм</h3><p>Ты пробуешь разные блюда из меню и выбираешь удобное время для занятий. Если что-то даётся тяжело, напиши Кате в личный чат.</p></div></li>
         <li><div><h3><span>Неделя 3 · </span>Итоги</h3><p>В конце недели ты сможешь сравнить замеры, посмотреть в дневнике, сколько раз удалось позаниматься, и решить, какие привычки оставишь себе.</p></div></li>
       </ol>
-      <a class="minor" href="#join"><span data-join>Как участвовать</span><svg aria-hidden="true"><use href="#go"/></svg></a>
-    </div>
-    <div class="week-media"><a href="#day" class="workout-peek" id="workout-peek" data-day-start="2" aria-label="Пример тренировки №3 на 20 минут">Пример №3 · 20 минут <svg aria-hidden="true"><use href="#go"/></svg></a>
-      <div class="week-frame">
-        <img src="assets/media/katya-week-1706.webp" srcset="assets/media/katya-week-960.webp 960w, assets/media/katya-week-1706.webp 1706w" sizes="(min-width:820px) 40vw, (min-width:540px) 470px, 90vw" loading="lazy" alt="Катя на открытой тренировочной площадке" width="1706" height="2560">
-        <div class="shutters" aria-hidden="true"><i></i><i></i><i></i></div>
+      <div class="actions81">
+        <a href="#day" class="workout-peek" id="workout-peek" data-day-start="2" aria-label="К примеру тренировки №3">К примеру тренировки №3 <svg aria-hidden="true"><use href="#go"/></svg></a>
+        <a class="minor" href="#join"><span data-join>Как участвовать</span><svg aria-hidden="true"><use href="#go"/></svg></a>
       </div>
     </div>
   </section>

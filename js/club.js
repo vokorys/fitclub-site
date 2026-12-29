@@ -140,7 +140,8 @@
     renderDiary80()
     showPair(confirmed)
     const label=selected?caps78(names78(selected)):''
-    const result=selected?amount78(selected)+' г · '+fmt78.format(macros78(selected)[0]/100)+' ккал':''
+    const snackKcal=selected?macros78(selected)[0]/100:0
+    const result=selected?amount78(selected)+' г · '+fmt78.format(snackKcal)+' ккал':''
     all('.sample-copy').forEach(copy=>{
       const part=copy.querySelector('[data-portion-label]')
       if(part)part.textContent=selected?label+' · '+result:''
@@ -158,7 +159,7 @@
     plate.dataset.pick79=!selected||selected[0]&&selected[1]?'both':selected[0]?'cucumber':'kiwi'
     one('[data-sample-lunch]').hidden=!selected
     one('[data-sample-lunch]').firstChild.nodeValue='Перекус '
-    one('[data-sample-lunch] b').textContent=result
+    one('[data-sample-lunch] b').textContent=selected?amount78(selected)+' г · '+snackKcal.toLocaleString('ru-RU',{maximumFractionDigits:1})+' ккал':''
     one('#try-photo').firstChild.nodeValue=selected?'Изменить порцию ':'Собрать порцию '
     portion.close()
   }
@@ -297,7 +298,11 @@
   // Три группы по семь делений. Высокие метки в точности совпадают с тренировками.
   for (let i = 0; i < 21; i++) {
     const beat = document.createElement('i');
-    if (workoutDays.includes(i % 7)) beat.className = 'train';
+    const offset=workoutDays.indexOf(i % 7);
+    if (offset >= 0) {
+      beat.className = 'train';
+      beat.dataset.minutes = String(workouts[Math.floor(i/7)*workoutDays.length+offset][0]);
+    }
     beats.appendChild(beat);
   }
   const ticks = Array.from({length:21}, () => range.parentElement.appendChild(document.createElement('i')));
@@ -317,7 +322,7 @@
     // Расписание из приложения, день 1 — день старта потока.
     const workout = workoutDays.indexOf(offset);
     const activity = workout === -1
-      ? 'Отдых или лёгкая зарядка'
+      ? n===21?'День отдыха':'Отдых или лёгкая зарядка'
       : 'Тренировка ' + (week * 3 + workout + 1) + ' из 9';
     const entry = workout === -1 ? null : workouts[week * 3 + workout];
     const kit = one('#session-kit');
@@ -342,6 +347,14 @@
       tick.style.setProperty('--rise', String(Math.max(0, 3 - Math.abs(i + 1 - n))));
     });
     tally.textContent = twoDigits(n);
+// Смена кадра привязана к выбранному дню. Обработчиков прокрутки здесь нет.
+    const frame = one('#weeks .week-frame')
+    frame.dataset.plan = entry ? 'video' : n===21 ? 'summary' : 'rest'
+    frame.style.setProperty('--shift81',String((n-1)%7-3))
+    one('[data-date81]').textContent = ['Пн','Вт','Ср','Чт','Пт','Сб','Вс'][offset]+', '+(10+n)+' января'
+    one('[data-reading81]').textContent = entry ? String(entry[0]) : n===21 ? 'Итоги' : 'Отдых'
+    one('[data-unit81]').hidden = !entry
+    one('.extra81').hidden = !entry
     caption.textContent = activity;
     caption.parentElement.classList.toggle('rest-day', workout === -1);
   }
@@ -354,8 +367,11 @@
     positionsBeforeDialog.delete(one('#home'));
     one('#home').close();
     showDay(5);
-    range.focus({preventScroll:true});
-    one('.program-picker').scrollIntoView({block:'center'});
+    queueMicrotask(() => {
+      const selection = one('#weeks .january:not([hidden]) [data-day="5"]') || range;
+      selection.focus({preventScroll:true});
+      one('.program-picker').scrollIntoView({block:'start'});
+    });
   });
 
   // Начало и конец каждой сцены привязаны к высоте окна. На коротком экране

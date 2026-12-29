@@ -37,10 +37,12 @@
     const start = current - ((current - 1) % 7);
     buttons.forEach(({button,day,index}) => {
       const n = start + index;
-      const workout = document.querySelectorAll('#weeks .beats i')[n-1]?.classList.contains('train');
+      const minutes = document.querySelectorAll('#weeks .beats i')[n-1]?.dataset.minutes;
+      const workout = !!minutes;
+      button.dataset.duration = minutes ? minutes+' мин' : '';
       button.dataset.day = String(n);
       button.setAttribute('aria-pressed',String(n === current));
-      button.setAttribute('aria-label',names[index]+', '+(10+n)+' января, '+(workout?'тренировка':'день отдыха'));
+      button.setAttribute('aria-label',names[index]+', '+(10+n)+' января, '+(workout?'тренировка, видео '+minutes+' мин':n===21?'итоги трёх недель, день отдыха':'день отдыха'));
       button.classList.toggle('has-session',!!workout);
       day.textContent = String(10+n);
     });
