@@ -97,7 +97,8 @@
  function setPlan(name=''){
    const plan=Object.hasOwn(steps,name)&&beforeStart()?name:''
    if(plan)offer.dataset.fitPlan=plan;else delete offer.dataset.fitPlan
-   for(const c of choices)c.setAttribute('aria-pressed',String(plan===c.dataset.fitPlan))
+   const shown=plan||(beforeStart()?'full':'')
+   for(const c of choices)c.setAttribute('aria-pressed',String(shown===c.dataset.fitPlan))
    if(summary.hidden!==!plan)summary.hidden=!plan
    if(!beforeStart())return
    if(!plan){notice.textContent=policy;oldHeadline.textContent=oldText;summary.textContent='';change.textContent=linkText;return}
@@ -110,11 +111,11 @@
  for(const button of choices)button.addEventListener('click',()=>{
    if(!beforeStart()||get('signup').hasAttribute('aria-busy')||get('fields').hidden)return
    const target=button.dataset.fitPlan
-   setPlan(offer.dataset.fitPlan===target?'':target)
+   if(offer.dataset.fitPlan!==target)setPlan(target)
  })
  const lock=()=>{
    const started=!beforeStart(),done=get('fields').hidden
-   if(started&&offer.dataset.fitPlan)setPlan()
+   if(started&&(offer.dataset.fitPlan||choices.some(c=>c.getAttribute('aria-pressed')==='true')))setPlan()
    const busy=get('signup').hasAttribute('aria-busy')
    for(const c of choices)c.disabled=started||busy||done
    if(started||done){
@@ -129,5 +130,6 @@
  new MutationObserver(lock).observe(offer,{attributes:true,subtree:true,attributeFilter:['data-state','aria-busy','hidden']})
  window.addEventListener('pageshow',lock)
  document.addEventListener('visibilitychange',lock)
+ setPlan()
  lock()
 })();

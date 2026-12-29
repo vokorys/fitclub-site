@@ -14,6 +14,7 @@
   function setTheme(dark) {
     root.dataset.theme = dark ? 'dark' : 'light';
     theme.setAttribute('aria-checked', String(dark));
+    one('#theme79').setAttribute('aria-checked',String(dark));
     one('[name="theme-color"]').content = dark ? '#120b0e' : '#f4ede4';
   }
   setTheme(root.dataset.theme === 'dark');
@@ -32,6 +33,17 @@
   const day = one('#day');
   const stage = one('.day-stage');
   const mast = one('#mast');
+  const apply79 = one('.enrol-now');
+  const quick79 = one('.fast79');
+  const season79 = one('#join');
+  one('#theme79').addEventListener('click',()=>theme.click());
+  const state79=()=>{
+    const later=season79.dataset.state==='enquiry';
+    quick79.textContent=later?'Набор':'Заявка';
+    quick79.setAttribute('aria-label',later?'Набор в Fit Club. Уточнить условия у Кати':'Заявка на январский поток');
+  };
+  new MutationObserver(state79).observe(season79,{attributes:true,attributeFilter:['data-state']});
+  state79();
   const tabs = all('[data-step]');
   const chapters = all('[data-chapter]');
   const screens = all('.device .screen');
@@ -137,11 +149,13 @@
     })
     const plate=one('.plate-demo')
     plate.querySelector('b').textContent=label||'Огурец и киви'
-    plate.querySelector('[data-example-note]').textContent=selected?'Выбранная порция':'Отметь продукты на фото'
+    plate.querySelector('[data-example-note]').textContent=selected?'Выбранная порция':'Пример расчёта'
     plate.dataset.caption='Вес порции. '+(label||'Огурец и киви')
     if(plate.classList.contains('present'))phone.setAttribute('aria-label','Увеличить экран. '+plate.dataset.caption)
     one('[data-sample-weight]').textContent=result||'Вес пока не указан'
-    one('[data-sample-state]').textContent=selected?'В примере отчёта':'Черновик'
+    one('[data-sample-state]').textContent=selected?'В примере отчёта':'Укажи свою порцию'
+    plate.classList.toggle('measured79',!!selected)
+    plate.dataset.pick79=!selected||selected[0]&&selected[1]?'both':selected[0]?'cucumber':'kiwi'
     one('[data-sample-lunch]').hidden=!selected
     one('[data-sample-lunch]').firstChild.nodeValue='Перекус '
     one('[data-sample-lunch] b').textContent=result
@@ -162,7 +176,7 @@
   function showStep(next) {
     index = next;
     day.style.setProperty('--step',String(next));
-    action.textContent = ['Дальше · вес ↓','Дальше · занятие ↓','Дальше · отчёт ↓','К началу дня ↑'][next];
+    action.textContent = ['Дальше · порция ↓','Дальше · занятие ↓','Дальше · отчёт ↓','К началу дня ↑'][next];
     tabs.forEach((tab, i) => tab.setAttribute('aria-pressed', String(i === next)));
     chapters.forEach((part, i) => {
       if (i !== next && part.contains(document.activeElement)) tabs[next].focus({preventScroll:true});
@@ -366,6 +380,7 @@
     frame = 0;
     const h = Math.max(innerHeight, 1);
     const read = clamp(scrollY / Math.max(1, root.scrollHeight - h));
+    const past79=apply79.getBoundingClientRect().bottom<=mast.getBoundingClientRect().bottom;
     const activeDialog=one('dialog[open]');
     const heldTop=positionsBeforeDialog.get(activeDialog);
     const progress = rolling ? clamp(((heldTop ?? scrollY) - scrollY - day.getBoundingClientRect().top) / Math.max(1,day.offsetHeight - stage.offsetHeight)) : (index + .5) / tabs.length;
@@ -385,9 +400,16 @@
       activeLink = current;
     }
     mast.classList.toggle('under', scrollY > 2);
+    mast.classList.toggle('past79',past79);
     applyProgress(progress);
     mast.style.setProperty('--read', String(read));
-    if (scrollY <= 2 * h) cover.style.setProperty('--enter', reduced.matches ? 0 : clamp(scrollY / h));
+    // Один проход через requestAnimationFrame. Возврат на обложку идёт тем же путём.
+    const distance = reduced.matches ? 0 : clamp((heldTop ?? scrollY) / h);
+    const entry = (distance * distance * (3 - 2 * distance)).toFixed(4);
+    if (cover.style.getPropertyValue('--enter') !== entry) {
+      cover.style.setProperty('--enter', entry);
+      cover.parentElement.style.setProperty('--depth79', entry);
+    }
     scenes.forEach(([node],i) => {
       const value = positions[i] ?? '1';
       if (node.style.getPropertyValue('--scene') !== value) node.style.setProperty('--scene', value);
@@ -457,6 +479,12 @@
   });
   one('#next').addEventListener('click', () => turn(1));
   one('#prev').addEventListener('click', () => turn(-1));
+  one('.review-controls').addEventListener('keydown',event=>{
+    if(event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+    const jump={ArrowLeft:-1,ArrowRight:1,Home:-review,End:reviews.length-1-review};
+    if(!Object.hasOwn(jump,event.key))return;
+    event.preventDefault();turn(jump[event.key]);
+  });
   let touch = null;
   one('.reviews').addEventListener('touchstart', event => {
     touch = event.touches.length === 1 ? event.touches[0] : null;

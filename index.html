@@ -25,16 +25,16 @@
   <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="preload" href="assets/fonts/comfortaa-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/media/katya-hero-960.webp 960w, assets/media/katya-hero-1706.webp 1706w" imagesizes="(min-width: 820px) and (min-height: 490px) 50vw, 100vw">
-  <link rel="stylesheet" href="css/club.css?v=20261229j5">
-  <link rel="stylesheet" href="css/day.css?v=20261229j5">
-  <link rel="stylesheet" href="css/journey.css?v=20261229j5">
-  <link rel="stylesheet" href="css/tempo.css?v=20261229j5">
-  <link rel="stylesheet" href="css/january.css?v=20261229j5">
-  <script src="js/theme.js?v=20261229j5"></script>
-  <script src="js/club.js?v=20261229j5" defer></script>
-  <script src="js/january.js?v=20261229j5" defer></script>
-  <script src="js/waitlist.js?v=20261229j5" defer></script>
+  <link rel="preload" as="image" type="image/webp" imagesrcset="assets/media/katya-hero-960.webp 960w, assets/media/katya-hero-1706.webp 1706w" imagesizes="(min-width: 820px) 68vw, 100vw">
+  <link rel="stylesheet" href="css/club.css?v=20261229j6">
+  <link rel="stylesheet" href="css/day.css?v=20261229j6">
+  <link rel="stylesheet" href="css/journey.css?v=20261229j6">
+  <link rel="stylesheet" href="css/tempo.css?v=20261229j6">
+  <link rel="stylesheet" href="css/january.css?v=20261229j6">
+  <script src="js/theme.js?v=20261229j6"></script>
+  <script src="js/club.js?v=20261229j6" defer></script>
+  <script src="js/january.js?v=20261229j6" defer></script>
+  <script src="js/waitlist.js?v=20261229j6" defer></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Course","url":"https://vokorys.github.io/fitclub-site/","image":"https://vokorys.github.io/fitclub-site/assets/media/katya-hero-1706.webp","name":"Fit Club с Катей Лапиной","inLanguage":"ru","audience":{"@type":"Audience","audienceType":"Женщины"},"timeRequired":"P3W","description":"Три недели онлайн для женщин с тренировками, персональным меню и поддержкой тренера.","provider":{"@type":"Organization","name":"Fit Club"},"hasCourseInstance":{"@type":"CourseInstance","courseMode":"online","instructor":{"@type":"Person","name":"Екатерина Лапина"},"courseSchedule":{"@type":"Schedule","repeatFrequency":"P1W","repeatCount":3},"startDate":"2027-01-11","endDate":"2027-01-31","offers":[{"@type":"Offer","name":"Участие в потоке","price":"5000","priceCurrency":"RUB","url":"https://vokorys.github.io/fitclub-site/#prices"},{"@type":"Offer","name":"Для возвращающихся и по акции","price":"3000","priceCurrency":"RUB","url":"https://vokorys.github.io/fitclub-site/#prices"}]}}
   </script>
@@ -68,7 +68,7 @@
           <span class="lens"><i></i></span>
         </span>
       </button>
-      <a class="login" href="https://178-21-11-18.sslip.io/" referrerpolicy="no-referrer" aria-label="Войти в личный кабинет Fit Club" title="Войти в личный кабинет Fit Club"><span>Войти</span><svg aria-hidden="true"><use href="#go"/></svg></a>
+      <a class="fast79" href="#signup" aria-label="Заявка на январский поток">Заявка</a><a class="login" href="https://178-21-11-18.sslip.io/" referrerpolicy="no-referrer" aria-label="Войти в личный кабинет Fit Club" title="Войти в личный кабинет Fit Club"><span>Войти</span><svg aria-hidden="true"><use href="#go"/></svg></a>
       <button id="contents" type="button" aria-label="Разделы сайта" aria-haspopup="dialog" aria-controls="guide" aria-expanded="false">
         <svg aria-hidden="true" viewBox="0 0 44 44">
           <circle cx="22" cy="22" r="20" class="guide-track"/>
@@ -81,42 +81,26 @@
 </header>
 <main id="main">
   <section class="hero" aria-labelledby="hero-title">
-    <div class="cover">
-      <img width="1706" height="2560" class="leadpic" src="assets/media/katya-hero-1706.webp" srcset="assets/media/katya-hero-960.webp 960w, assets/media/katya-hero-1706.webp 1706w" sizes="(min-width: 820px) and (min-height: 490px) 50vw, 100vw" alt="Катя Лапина в белой футболке и красных шортах" fetchpriority="high">
-      <div class="sunrise" aria-hidden="true"></div>
-      <svg class="film-trace" aria-hidden="true" viewBox="0 0 640 170" preserveAspectRatio="none">
-        <path pathLength="1" vector-effect="non-scaling-stroke" d="M-4 96C167 192 430 170 557 91Q617 54 652 85"/>
-      </svg>
-      <a class="workout-peek" href="#day" id="workout-peek" data-day-start="2" aria-label="Показать пример домашней тренировки на 20 минут">
-        <svg class="peek-clock" viewBox="0 0 52 52" aria-hidden="true">
-          <circle class="peek-track" cx="26" cy="26" r="23"/>
-          <circle class="peek-progress" cx="26" cy="26" r="23" pathLength="1"/>
-          <g transform="translate(26 26) rotate(-35)"><path d="M-7 0H7M-13 2v-4m26 0v4"/><rect x="-10" y="-6" width="4" height="12" rx="1.5"/><rect x="6" y="-6" width="4" height="12" rx="1.5"/></g>
-        </svg>
-        <span><b>Пример занятия</b><span>Видео · 20 мин</span></span>
-        <svg class="peek-arrow" aria-hidden="true"><use href="#go"/></svg>
-      </a>
-      <button type="button" class="watch" id="watch" aria-label="Смотреть видео из Fit Club" aria-haspopup="dialog">
-        <svg class="watch-ring" aria-hidden="true" viewBox="0 0 100 100">
-          <defs>
-            <path id="inscription-top" d="M14 50a36 36 0 0 1 72 0"/>
-            <path id="inscription-bottom" d="M6 50a44 44 0 0 0 88 0"/>
-          </defs>
-          <text text-anchor="middle"><textPath href="#inscription-top" startOffset="50%" textLength="97">СМОТРЕТЬ</textPath></text>
-          <text text-anchor="middle"><textPath href="#inscription-bottom" startOffset="50%" textLength="69">ВИДЕО</textPath></text>
-          <circle cx="10" cy="55" r="2"/><circle cx="90" cy="55" r="2"/>
-        </svg>
+    <div class="cover"><svg width="0" height="0" aria-hidden="true" focusable="false"><defs><g id="ticks79" fill="none" stroke="currentColor" stroke-linecap="round"><path stroke-width="1" d="M128 9.22L129.18 5.4M174.27 40.77L177.4 38.27M194.73 92.9L198.72 92.6M192.62 121.14L196.52 122.03M164.62 169.64L167.34 172.57M114.16 193.94L114.76 197.89M58.78 185.59L57.05 189.2M35.38 169.64L32.66 172.57M7.38 121.14L3.48 122.03M11.57 65.29L7.84 63.83M46.48 21.51L44.23 18.2M72 9.22L70.82 5.4"/><path stroke-width="1.8" d="M100 11L100 1M150.14 26.46L155.77 18.2M182.85 67.48L192.16 63.83M177.08 144.5L185.74 149.5M138.62 180.19L142.95 189.2M86.74 188.01L85.24 197.89M22.92 144.5L14.26 149.5M11.25 93.35L1.28 92.6M30.42 44.51L22.6 38.27"/></g></defs></svg>
+      <img width="1706" height="2560" class="leadpic" src="assets/media/katya-hero-1706.webp" srcset="assets/media/katya-hero-960.webp 960w, assets/media/katya-hero-1706.webp 1706w" sizes="(min-width: 820px) 68vw, 100vw" alt="Катя Лапина в белой футболке и красных шортах" fetchpriority="high">
+      <button type="button" class="watch" id="watch" aria-label="Смотреть видео из клуба" aria-haspopup="dialog">
         <i><svg aria-hidden="true"><use href="#play"/></svg></i>
+        <svg class="ticks79" aria-hidden="true" focusable="false" viewBox="0 0 200 200"><use href="#ticks79"/></svg><span>Видео из клуба</span>
       </button>
     </div>
     <div class="wrap hero-text">
-      <p class="eyebrow"><span class="orb"></span>Онлайн-марафон для женщин</p>
-      <h1 id="hero-title">Фитнес дома<br><em>с Катей<svg class="autograph" aria-hidden="true" viewBox="0 0 310 42" preserveAspectRatio="none"><path pathLength="1" d="M4 35C102 1 338 1 302 15Q279 23 162 25"/></svg></em></h1>
-      <p class="manifesto">9 тренировок за 3 недели, меню под твою норму и личный чат с Катей Лапиной.</p>
-      <div class="season-summary"><span><time datetime="2027-01-11">11 января</time><span class="dot-price" aria-hidden="true"></span><strong>5 000 ₽</strong></span><a href="#prices">Кому за 3 000 ₽?</a></div>
-      <div class="hero-actions"><a class="button enrol-now" href="#signup">Оставить заявку <svg aria-hidden="true"><use href="#go"/></svg></a><a class="day-link" href="#day">Попробовать день <svg aria-hidden="true"><use href="#go"/></svg></a></div>
+      <div class="hero-name">
+        <p class="eyebrow">Онлайн-марафон для женщин</p>
+        <h1 id="hero-title"><span>Фитнес</span> <em>дома</em> <span class="by79">с Катей Лапиной</span></h1>
+      </div>
+      <div class="intro79">
+       <p class="manifesto">9 тренировок за 3 недели, меню под твою норму и личный чат с Катей.</p>
+       <div class="season-summary"><span><time datetime="2027-01-11">11 января</time><span class="dot-price" aria-hidden="true"></span><strong>5 000 ₽</strong></span><a href="#prices">Кому за 3 000 ₽?</a></div>
+       <div class="hero-actions"><a class="button enrol-now" href="#signup">Оставить заявку <svg aria-hidden="true"><use href="#go"/></svg></a><a class="day-link" href="#day">Попробовать день <svg aria-hidden="true"><use href="#go"/></svg></a></div>
+      </div>
     </div>
   </section>
+
   <section id="day" aria-labelledby="day-heading">
     <div class="day-stage">
       <div class="day-light"></div>
@@ -127,7 +111,7 @@
         <h2 class="day-label" id="day-heading">День в <em>приложении</em></h2>
         <div class="chapters" role="group" aria-label="Пример дня в Fit Club">
           <button type="button" aria-pressed="true" data-step="0">Меню</button>
-          <button type="button" aria-pressed="false" data-step="1">Вес</button>
+          <button type="button" aria-pressed="false" data-step="1">Порция</button>
           <button type="button" aria-pressed="false" data-step="2">Занятие</button>
           <button type="button" aria-pressed="false" data-step="3">Отчёт</button>
           <i class="index" aria-hidden="true"></i>
@@ -137,7 +121,7 @@
           <div class="day-track"><b></b><i></i><i></i><i></i><i></i><span></span></div>
           <svg viewBox="0 0 26 26" class="moon"><use href="#moon" x="1" y="1"/></svg>
         </div>
-        <div class="clock-art" aria-hidden="true"><div class="orbit"><i></i></div></div>
+        <div class="clock-art" aria-hidden="true"><svg class="ticks79" aria-hidden="true" focusable="false" viewBox="0 0 200 200"><use href="#ticks79"/></svg><div class="orbit"><i></i></div></div>
         <div class="words">
           <article data-chapter="0" class="present">
             <time datetime="08:15">08:15</time>
@@ -147,16 +131,16 @@
           </article>
           <article data-chapter="1">
             <time datetime="13:10">13:10</time>
-            <h3>Вес порции</h3>
+            <h3>Что на перекус?</h3>
             <p class="sample-copy" aria-live="polite" aria-atomic="true">
-              <span>Выбери продукты на фото и посмотри, как вес порции меняет калорийность.</span>
+              <span>Укажи вес огурца, киви или обоих продуктов. Калории посчитаем сразу.</span>
               <span class="sample-confirmed" aria-hidden="true"><b data-portion-label></b><span>Добавлено в пример отчёта.</span></span>
             </p>
             <button type="button" class="minor" id="try-photo" aria-haspopup="dialog">Собрать порцию <svg aria-hidden="true"><use href="#go"/></svg></button>
           </article>
           <article data-chapter="2">
             <time datetime="17:30">17:30</time>
-            <h3>Вместе с Катей</h3>
+            <h3>Тренировка №3</h3>
             <p>В видео 6 упражнений за 20 минут. Ставь на паузу и повторяй в своём темпе.</p>
             <button type="button" class="minor" id="home-plan" aria-haspopup="dialog">Как проходит занятие <svg aria-hidden="true"><use href="#go"/></svg></button>
           </article>
@@ -183,16 +167,16 @@
             <span class="screen plate-demo" data-caption="Вес порции. Огурец и киви">
               <strong>Что я съела</strong>
               <span class="demo-meta">Пример расчёта</span>
-              <span class="snapshot"><img loading="lazy" src="assets/media/food3.jpg" width="480" height="854" alt=""><i></i></span>
-              <b>Огурец и киви</b><span data-example-note>Отметь продукты на фото</span>
+              <span class="ingredients79"><img loading="lazy" decoding="async" src="assets/media/food3.jpg" width="480" height="854" alt="Два продукта на тарелке Кати"><span class="cucumber79">Огурец</span><span class="kiwi79">Киви</span></span>
+              <b>Огурец и киви</b><span data-example-note>Пример расчёта</span>
               <span data-sample-weight>Вес пока не указан</span>
-              <span data-sample-state>Черновик</span>
+              <span data-sample-state>Укажи свою порцию</span>
             </span>
-            <span class="screen workout-demo" data-caption="Тренировка 3, инвентарь и тайминг">
+            <span class="screen workout-demo" data-caption="Тренировка 3, 6 упражнений за 20 минут">
               <strong>Тренировка 3</strong>
               <span class="demo-meta">Дома · неделя 1</span>
-              <span class="snapshot"><img loading="lazy" src="assets/media/gym2.jpg" width="480" height="854" alt="Катя показывает движение"></span>
-              <span class="demo-metrics"><span><b>20</b>минут</span><span><b>6</b>упр.</span><span><b>с 9:01</b>основа</span></span>
+              <span class="snapshot"><img loading="lazy" src="assets/media/gym4.jpg" width="480" height="854" alt="Катя показывает движение"></span>
+              <span class="demo-metrics"><span><b>20</b>минут</span><span><b>6</b>упражнений</span></span>
               <span class="demo-kit">Коврик, резинка и гантели</span>
             </span>
             <span class="screen report-demo" data-caption="Пример записи за день и вопроса тренеру">
@@ -213,7 +197,7 @@
             </span>
           </button>
           <span class="magnifier" aria-hidden="true"><svg><use href="#more"/></svg></span>
-          <button class="demo-label" type="button" id="stage-action">Дальше · вес ↓</button>
+          <button class="demo-label" type="button" id="stage-action">Дальше · порция ↓</button>
         </div>
         <div class="readout" aria-hidden="true"><span>Меню · 1 из 4</span><div><i></i></div></div>
       </div>
@@ -254,7 +238,7 @@
       </ol>
       <a class="minor" href="#join"><span data-join>Как участвовать</span><svg aria-hidden="true"><use href="#go"/></svg></a>
     </div>
-    <div class="week-media">
+    <div class="week-media"><a href="#day" class="workout-peek" id="workout-peek" data-day-start="2" aria-label="Пример тренировки №3 на 20 минут">Пример №3 · 20 минут <svg aria-hidden="true"><use href="#go"/></svg></a>
       <div class="week-frame">
         <img src="assets/media/katya-week-1706.webp" srcset="assets/media/katya-week-960.webp 960w, assets/media/katya-week-1706.webp 1706w" sizes="(min-width:820px) 40vw, (min-width:540px) 470px, 90vw" loading="lazy" alt="Катя на открытой тренировочной площадке" width="1706" height="2560">
         <div class="shutters" aria-hidden="true"><i></i><i></i><i></i></div>
@@ -287,11 +271,11 @@
         <p>Катя впервые пришла в зал больше десяти лет назад. С тех пор и у неё были перерывы. С апреля 2026 года она ведёт марафоны.</p>
         <p><strong>Пропустила тренировку?</strong> Расскажи, как прошёл день. Катя сама читает твои отчёты и каждый день выходит на связь в закрытом чате.</p>
         <div class="coach-contact">
-          <button type="button" class="coach-clip" data-film="food" aria-haspopup="dialog">
+          <button type="button" class="coach-clip" data-film="food" aria-haspopup="dialog"><img class="clip79" src="assets/media/food3.jpg" width="88" height="88" alt="" loading="lazy" decoding="async">
             <i><svg aria-hidden="true"><use href="#play"/></svg></i>
             <span>Что ест Катя<small>Вафли на завтрак и домашние котлеты на ужин</small></span>
           </button>
-          <button type="button" class="coach-clip" data-film aria-haspopup="dialog">
+          <button type="button" class="coach-clip" data-film aria-haspopup="dialog"><img class="clip79" src="assets/media/gym2.jpg" width="88" height="88" alt="" loading="lazy" decoding="async">
             <i><svg aria-hidden="true"><use href="#play"/></svg></i>
             <span>Как тренируется Катя<small>Загляни вместе с ней в зал</small></span>
           </button>
@@ -310,7 +294,7 @@
         <path d="M47 3C16 9 2 28 2 45a17 17 0 1 0 34 0c0-10-9-18-20-15C19 21 29 13 47 7Z"/>
         <path transform="translate(55)" d="M47 3C16 9 2 28 2 45a17 17 0 1 0 34 0c0-10-9-18-20-15C19 21 29 13 47 7Z"/>
       </svg>
-      <h2 id="voices" class="eyebrow">Говорят участницы <span>Fit Club</span></h2>
+      <h2 id="voices">Говорят <em>участницы</em><span class="sr"> Fit Club</span></h2>
       <div class="review-picker" role="group" aria-label="Отзывы по темам">
         <button type="button" data-review="0" aria-controls="testimonials" aria-pressed="true">Питание</button>
         <button type="button" data-review="1" aria-controls="testimonials" aria-pressed="false">Общий чат</button>
@@ -326,7 +310,7 @@
       </div>
       <p class="review-source">Из отзывов о марафоне · без имён</p>
       <button type="button" class="minor" id="story-action" hidden><span>Попробовать сменить завтрак</span><svg aria-hidden="true"><use href="#go"/></svg></button>
-      <div class="review-controls">
+      <div class="review-controls" role="group" aria-label="Листать отзывы">
         <button type="button" id="prev" aria-label="Предыдущий отзыв"><svg aria-hidden="true"><use href="#go"/></svg></button><span id="position">1 / 4</span>
         <button type="button" id="next" aria-label="Следующий отзыв"><svg aria-hidden="true"><use href="#go"/></svg></button>
       </div>
@@ -351,7 +335,7 @@
       <form id="signup" tabindex="-1" aria-describedby="promise" novalidate method="post" autocomplete="off">
         <fieldset id="fields" disabled>
           <legend class="sr">Заявка на январский поток</legend>
-          <p class="form-tag">Заявка на 11 января</p><div class="price-reminder"><strong>3 недели · 5 000 ₽</strong><a href="#prices">Кому за 3 000 ₽?</a></div><span id="plan-summary" role="status" hidden></span><p class="answer-step">Катя свяжется с тобой. Сейчас платить не нужно.</p>
+          <p class="form-tag">Заявка на 11 января</p><div class="price-reminder"><strong>Полная стоимость · 5 000 ₽</strong><a href="#prices">Изменить</a></div><span id="plan-summary" role="status" hidden></span><p class="answer-step">Катя свяжется с тобой. Сейчас платить не нужно.</p>
           <div class="field"><label for="name">Как тебя зовут?</label><input id="name" name="name" maxlength="60" required aria-describedby="name-error" placeholder="Имя"><span class="error" id="name-error"></span></div>
           <fieldset id="channels">
             <legend>Куда тебе написать или позвонить?</legend>
@@ -413,7 +397,7 @@
        <a href="#join" data-join>Заявка и стоимость</a>
        <a href="#questions">Частые вопросы</a>
      </nav>
-     <div class="guide-entry">
+     <button id="theme79" type="button" role="switch" aria-checked="false">Тёмная тема<span aria-hidden="true"></span></button><div class="guide-entry">
        <a class="button" href="https://178-21-11-18.sslip.io/" referrerpolicy="no-referrer">Войти в личный кабинет <svg aria-hidden="true"><use href="#go"/></svg></a>
        <p>Для участниц, у которых уже есть доступ.</p>
      </div>
